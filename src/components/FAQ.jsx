@@ -33,10 +33,14 @@ const FAQ = () => {
   const toggle = (index) => setOpenIndex(openIndex === index ? null : index)
 
   return (
-    <section id="faq" className="section-padding bg-white dark:bg-surface-dark transition-colors">
+    <section id="faq" className="section-padding bg-[#F1F3F6] dark:bg-surface-dark/60 transition-colors">
       <div className="container mx-auto max-w-4xl px-4 lg:px-6">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-semibold text-[#1A1A1A] dark:text-white">
+          <div className="flex justify-center mb-2">
+            <span className="block w-12 border-t-4 border-amber"></span>
+          </div>
+          <span className="badge-soft">FAQ</span>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-semibold text-[#1A1A1A] dark:text-white mt-2">
             Preguntas frecuentes
           </h2>
         </div>
@@ -45,11 +49,11 @@ const FAQ = () => {
           {faqs.map((item, i) => (
             <div
               key={i}
-              className="bg-gray-50 dark:bg-surface-dark/60 rounded-2xl shadow-card border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-hover transition duration-300"
+              className="bg-white dark:bg-surface-dark rounded-2xl shadow-card border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-hover transition duration-300"
             >
               <button
                 onClick={() => toggle(i)}
-                className="w-full px-6 py-5 flex justify-between items-center text-left font-semibold text-[#1A1A1A] dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800/50 transition"
+                className="w-full px-6 py-5 flex justify-between items-center text-left font-semibold text-[#1A1A1A] dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800/50 transition"
               >
                 <span className="text-lg">{item.q}</span>
                 {openIndex === i ? (

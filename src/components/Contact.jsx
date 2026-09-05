@@ -54,7 +54,7 @@ const Contact = () => {
               <div className="w-12 h-12 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center">
                 <MapPin size={22} />
               </div>
-              <span className="text-lg font-medium font-light">Santiago, Chile</span>
+              <span className="text-lg font-medium font-light">Atención remota · Alcance nacional, Chile</span>
             </div>
           </div>
 

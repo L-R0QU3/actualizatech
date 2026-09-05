@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import Services from './components/Services'
+import Comparison from './components/Comparison'
 import Features from './components/Features'
 import CTA from './components/CTA'
 import HowWeWork from './components/HowWeWork'
@@ -29,7 +30,6 @@ function App() {
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
       setDark(prefersDark)
       if (prefersDark) document.documentElement.classList.add('dark')
-      else document.documentElement.classList.remove('dark')
     }
   }, [])
 
@@ -51,6 +51,7 @@ function App() {
       <main>
         <Hero />
         <Services />
+        <Comparison />
         <Features />
         <CTA />
         <HowWeWork />

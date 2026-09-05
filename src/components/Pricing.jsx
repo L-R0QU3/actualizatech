@@ -4,22 +4,53 @@ import { Check } from 'lucide-react'
 const plans = {
   basic: {
     name: 'Básico',
-    price: 190000,
+    price: 130000,
     description: 'Pago único',
-    features: ['Landing page', 'Panel de administración', 'Dominio a tu nombre', 'Sin hosting/mantenimiento'],
+    features: [
+      'Landing page profesional',
+      'Panel de administración a medida',
+      'Dominio registrado a tu nombre',
+      'Hosting incluido (primer año)',
+      'Certificado de seguridad SSL incluido',
+      'Sin mantenimiento continuo ni monitoreo (ver Plan Pro)'
+    ],
+    idealFor: 'Ideal para: quienes quieren presencia digital profesional sin pago mensual.'
   },
   pro: {
     name: 'Pro',
     price: 25000,
     description: 'Mensual o anual',
-    features: ['Landing + panel', 'Hosting + SSL', 'Actualizaciones de seguridad', 'Backups semanales', 'Monitoreo con SLA'],
+    features: [
+      'Todo lo del Plan Básico, sin límite de tiempo',
+      'Hosting y SSL renovados automáticamente (nunca vencen)',
+      'Actualizaciones de seguridad aplicadas de forma automática',
+      'Backups semanales de tu sitio y contenido',
+      'Monitoreo de caídas con SLA (te aviso si el sitio falla)',
+      'Soporte prioritario: respuesta en 24-48 horas'
+    ],
+    // ✅ Nuevo párrafo antes del botón
+    idealFor: 'Ideal para: negocios que prefieren no preocuparse nunca de temas técnicos.'
   },
   enterprise: {
     name: 'Empresarial',
+    subtitle: 'Para proyectos que van más allá de un sitio web',
     price: 800000,
+    priceNote: 'Precio referencial. Cotización final según el alcance de tu proyecto.',
     description: 'Desde',
-    features: ['Sistemas a medida', 'Inventario / Ventas / Tienda', 'Pago por hitos', 'Soporte prioritario'],
-  },
+    features: [
+      'Sistemas de gestión a medida (inventario, ventas, POS)',
+      'Tiendas online con pasarela de pago integrada',
+      'Levantamiento formal de requerimientos antes de cotizar',
+      'Documento de alcance firmado por ambas partes (sin sorpresas de scope)',
+      'Pago estructurado por hitos del proyecto',
+      'Soporte prioritario dedicado durante todo el desarrollo',
+      'Acompañamiento post-lanzamiento incluido en la propuesta'
+    ],
+    // ✅ Párrafo antes del botón
+    // ✅ Nota debajo del botón
+    footerNote: 'Respuesta a tu solicitud dentro de 24 horas hábiles.',
+    idealFor: 'Ideal para: negocios con procesos complejos o en crecimiento activo.'
+  }
 }
 
 const Pricing = () => {
@@ -29,7 +60,11 @@ const Pricing = () => {
     <section id="precios" className="section-padding bg-white dark:bg-surface-dark transition-colors">
       <div className="container mx-auto max-w-5xl px-4 lg:px-6">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-semibold text-[#1A1A1A] dark:text-white">
+          <div className="flex justify-center mb-2">
+            <span className="block w-12 border-t-4 border-amber"></span>
+          </div>
+          <span className="badge-soft">Precios</span>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-semibold text-[#1A1A1A] dark:text-white mt-2">
             Planes y precios
           </h2>
           <p className="text-gray-600 dark:text-gray-300 mt-2 text-lg font-light">
@@ -75,6 +110,9 @@ const Pricing = () => {
                 </li>
               ))}
             </ul>
+            <p className="mt-4 text-xs text-gray-500 dark:text-gray-400 font-light italic">
+              {plans.basic.idealFor}
+            </p>
             <button className="mt-6 w-full btn-outline text-center">Contratar</button>
           </div>
 
@@ -101,18 +139,30 @@ const Pricing = () => {
                 </li>
               ))}
             </ul>
+            {/* ✅ Párrafo descriptivo para Plan Pro */}
+            <p className="mt-4 text-sm text-gray-600 dark:text-gray-300 font-light leading-relaxed">
+              {plans.pro.descriptionParagraph}
+            </p>
+            <p className="mt-2 text-xs text-gray-500 dark:text-gray-400 font-light italic">
+              {plans.pro.idealFor}
+            </p>
             <button className="mt-6 w-full btn-amber text-navy">Empezar</button>
           </div>
 
-          {/* Empresarial */}
+          {/* Empresarial (renovado) */}
           <div className="card-qexal p-8 flex flex-col text-center">
             <h3 className="text-2xl font-heading font-semibold text-[#1A1A1A] dark:text-white">
               {plans.enterprise.name}
             </h3>
-            <p className="text-gray-500 dark:text-gray-400 text-sm font-light">{plans.enterprise.description}</p>
+            <p className="text-gray-500 dark:text-gray-400 text-sm font-light">
+              {plans.enterprise.subtitle}
+            </p>
             <p className="text-4xl font-extrabold mt-4 text-[#1A1A1A] dark:text-white">
               ${plans.enterprise.price.toLocaleString()}
               <span className="text-base font-normal text-gray-500 dark:text-gray-400"> +</span>
+            </p>
+            <p className="text-xs text-gray-400 dark:text-gray-500 font-light mt-0.5">
+              {plans.enterprise.priceNote}
             </p>
             <ul className="mt-6 space-y-3 text-left flex-1">
               {plans.enterprise.features.map((f, i) => (
@@ -122,7 +172,18 @@ const Pricing = () => {
                 </li>
               ))}
             </ul>
+            {/* ✅ Párrafo descriptivo para Empresarial */}
+            <p className="mt-4 text-sm text-gray-600 dark:text-gray-300 font-light leading-relaxed">
+              {plans.enterprise.descriptionParagraph}
+            </p>
+            <p className="mt-2 text-xs text-gray-500 dark:text-gray-400 font-light italic">
+              {plans.enterprise.idealFor}
+            </p>
             <button className="mt-6 w-full btn-outline text-center">Cotizar</button>
+            {/* ✅ Nota debajo del botón */}
+            <p className="mt-2 text-xs text-gray-400 dark:text-gray-500 font-light">
+              {plans.enterprise.footerNote}
+            </p>
           </div>
         </div>
       </div>
