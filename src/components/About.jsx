@@ -18,7 +18,7 @@ const About = () => {
           <div className="mt-6 grid grid-cols-2 gap-4">
             <div>
               <p className="text-xs font-mono text-gray-500 dark:text-gray-400 uppercase tracking-wider">Certificaciones</p>
-              <p className="font-semibold text-[#1A1A1A] dark:text-white">AIEP · IBM</p>
+              <p className="font-semibold text-[#1A1A1A] dark:text-white">AIEP · IBM Full Stack · IBM Java Developer · Google Cloud</p>
             </div>
             <div>
               <p className="text-xs font-mono text-gray-500 dark:text-gray-400 uppercase tracking-wider">Modalidad</p>
@@ -26,7 +26,9 @@ const About = () => {
             </div>
             <div className="col-span-2">
               <p className="text-xs font-mono text-gray-500 dark:text-gray-400 uppercase tracking-wider">Stack técnico</p>
-              <p className="font-semibold text-[#1A1A1A] dark:text-white">React · Node.js · PostgreSQL · Prisma</p>
+              <p className="font-semibold text-[#1A1A1A] dark:text-white">
+                React · Node.js · PostgreSQL · Prisma · Java · Spring · Google Cloud
+              </p>
             </div>
           </div>
         </div>

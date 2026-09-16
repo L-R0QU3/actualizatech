@@ -14,22 +14,21 @@ import FAQ from './components/FAQ'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import CookieBanner from './components/CookieBanner'
+import BackToTop from './components/BackToTop'
 
 function App() {
   const [dark, setDark] = useState(false)
 
   useEffect(() => {
+    // Solo activamos modo oscuro si el usuario lo eligió explícitamente antes.
+    // No consultamos la preferencia del sistema operativo: el modo claro es el default.
     const saved = localStorage.getItem('actualizatech-theme')
     if (saved === 'dark') {
       setDark(true)
       document.documentElement.classList.add('dark')
-    } else if (saved === 'light') {
+    } else {
       setDark(false)
       document.documentElement.classList.remove('dark')
-    } else {
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-      setDark(prefersDark)
-      if (prefersDark) document.documentElement.classList.add('dark')
     }
   }, [])
 
@@ -64,6 +63,7 @@ function App() {
       </main>
       <Footer />
       <CookieBanner />
+      <BackToTop />
     </>
   )
 }

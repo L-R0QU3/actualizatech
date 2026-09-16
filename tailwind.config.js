@@ -5,14 +5,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Colores base de Actualizatech
-        navy: '#12213B',
-        amber: '#E2A63B',
+        navy: '#12305C',
+        'navy-light': '#1B4F96',
+        amber: '#D99A35',
         teal: '#1F6F63',
         ink: '#1B1F27',
-        gray: '#5B6472',
         'surface-dark': '#1A2740',
-        // Paleta de grises estándar para Tailwind
         gray: {
           100: '#f3f4f6',
           200: '#e5e7eb',

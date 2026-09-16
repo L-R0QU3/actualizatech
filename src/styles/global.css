@@ -2,13 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================================
+   VARIABLES DE MARCA
+   ============================================================ */
 :root {
-  --navy: #12213B;
-  --bg: #F1F3F6;
-  --amber: #E2A63B;
+  --navy: #12305C;
+  --navy-light: #1B4F96;
+  --amber: #D99A35;
   --teal: #1F6F63;
   --ink: #1B1F27;
   --gray: #5B6472;
+  --bg: #F1F3F6;
   --white: #FFFFFF;
   --surface: #FFFFFF;
   --bg-dark: #0B1220;
@@ -16,32 +20,71 @@
   --text-dark: #E5E7EB;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* ============================================================
+   ESCALA DE ESPACIADO (múltiplos de 8px)
+   ============================================================ */
+:root {
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-12: 96px;
 }
+
+/* ============================================================
+   ESCALA TIPOGRÁFICA CONSISTENTE
+   ============================================================ */
+:root {
+  --fs-h1: 48px;      /* Hero (se mantiene grande) */
+  --fs-h2: 34px;      /* Títulos de sección */
+  --fs-h3: 21px;      /* Subtítulos de bloque */
+  --fs-body: 16px;    /* Cuerpo */
+  --fs-small: 13px;   /* Etiquetas y notas */
+}
+
+/* ============================================================
+   BORDES Y SOMBRAS CONSISTENTES
+   ============================================================ */
+:root {
+  --radius-card: 12px;
+  --radius-btn: 8px;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================================
+   RESET Y BASE
+   ============================================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
 html {
   scroll-behavior: smooth;
+  /* Offset para header fijo: ~80px en desktop, 64px en móvil */
+  scroll-padding-top: 80px;
 }
+
+@media (max-width: 1024px) {
+  html { scroll-padding-top: 64px; }
+}
+
 body {
   font-family: 'Open Sans', 'Assistant', sans-serif;
+  font-size: var(--fs-body);
   background-color: var(--bg);
   color: #1A1A1A;
   line-height: 1.7;
   transition: background-color 0.3s, color 0.3s;
-  font-weight: 300; /* Tipografía más ligera */
-}
-a {
-  text-decoration: none;
-  color: inherit;
-}
-button {
-  cursor: pointer;
-  font-family: inherit;
+  font-weight: 300;
 }
 
-/* Títulos más ligeros (semibold en lugar de bold) */
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: inherit; }
+
+/* ============================================================
+   TIPOGRAFÍA
+   ============================================================ */
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Assistant', sans-serif;
   font-weight: 600;
@@ -49,161 +92,173 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.01em;
 }
 
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+
+/* Utilidad para forzar tamaño de H2 en secciones */
+.h2-section {
+  font-family: 'Assistant', sans-serif;
+  font-size: var(--fs-h2) !important;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* Utilidad para forzar tamaño de H3 en bloques */
+.h3-block {
+  font-family: 'Assistant', sans-serif;
+  font-size: var(--fs-h3) !important;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Texto pequeño consistente */
+.text-small {
+  font-size: var(--fs-small) !important;
+  line-height: 1.5;
+}
+
 /* ============================================================
-   ANIMACIONES PARA EL MENÚ MÓVIL
+   ESTADOS DE FOCO (accesibilidad)
    ============================================================ */
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+*:focus { outline: none; }
+
+*:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
-.animate-fade-in-up {
-  opacity: 0;
-  animation: fade-in-up 0.5s ease-out forwards;
-}
-
-/* Modo oscuro */
-html.dark {
-  background-color: var(--bg-dark);
-}
-html.dark body {
-  background-color: var(--bg-dark);
-  color: var(--text-dark);
-}
-html.dark .surface {
-  background-color: var(--surface-dark);
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(217, 154, 53, 0.2);
 }
 
 /* ============================================================
-   BOTONES MEJORADOS (estilo Qexal)
+   MODO OSCURO
+   ============================================================ */
+html.dark { background-color: var(--bg-dark); }
+html.dark body { background-color: var(--bg-dark); color: var(--text-dark); }
+html.dark .surface { background-color: var(--surface-dark); }
+
+/* ============================================================
+   BOTONES (radius 8px, flat)
    ============================================================ */
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-bold text-white transition duration-300;
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-bold text-white transition duration-200;
+  border-radius: var(--radius-btn);
   background-color: var(--teal);
+  height: 48px;
 }
-.btn-primary:hover {
-  background-color: #155a4f;
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(31, 111, 99, 0.35);
-}
+.btn-primary:hover { background-color: #155a4f; }
 
 .btn-amber {
-  @apply inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-bold text-navy transition duration-300;
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-bold transition duration-200;
+  border-radius: var(--radius-btn);
   background-color: var(--amber);
+  color: var(--navy);
+  height: 48px;
 }
-.btn-amber:hover {
-  background-color: #d49a2a;
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(226, 166, 59, 0.4);
-}
+.btn-amber:hover { background-color: #c78a2c; }
 
 .btn-outline {
-  @apply inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-bold transition duration-300;
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-bold transition duration-200;
+  border-radius: var(--radius-btn);
   color: var(--ink);
   border: 2px solid var(--ink);
   background: transparent;
+  height: 48px;
 }
-html.dark .btn-outline {
-  color: var(--text-dark);
-  border-color: var(--text-dark);
-}
-.btn-outline:hover {
-  background-color: var(--ink);
-  color: #fff;
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-}
-html.dark .btn-outline:hover {
-  background-color: var(--text-dark);
-  color: var(--bg-dark);
-}
+html.dark .btn-outline { color: var(--text-dark); border-color: var(--text-dark); }
+.btn-outline:hover { background-color: var(--ink); color: #fff; }
+html.dark .btn-outline:hover { background-color: var(--text-dark); color: var(--bg-dark); }
 
 /* ============================================================
-   UTILIDADES DE SOMBRA (estilo Qexal)
+   SOMBRAS Y RADIOS
    ============================================================ */
-.shadow-card {
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-}
-.shadow-hover {
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
-}
-.shadow-amber {
-  box-shadow: 0 8px 30px rgba(226, 166, 59, 0.25);
-}
+.shadow-card { box-shadow: var(--shadow-card); }
+.shadow-hover { box-shadow: var(--shadow-card-hover); }
+.shadow-amber { box-shadow: 0 4px 14px rgba(217, 154, 53, 0.2); }
+
+.radius-card { border-radius: var(--radius-card); }
+.radius-btn { border-radius: var(--radius-btn); }
 
 /* ============================================================
    BADGE DECORATIVO
    ============================================================ */
 .badge-soft {
   @apply inline-block px-4 py-1 rounded-full text-sm font-semibold;
-  background-color: rgba(226, 166, 59, 0.15);
+  background-color: rgba(217, 154, 53, 0.15);
   color: var(--amber);
+  font-size: var(--fs-small);
 }
 html.dark .badge-soft {
-  background-color: rgba(226, 166, 59, 0.25);
-  color: #f0c674;
+  background-color: rgba(217, 154, 53, 0.25);
+  color: #e8b860;
 }
 
 /* ============================================================
-   SECCIONES Y ESPACIADO
+   SECCIONES (espaciado consistente)
    ============================================================ */
-.section-padding {
-  @apply py-24 lg:py-32;
-}
-.section-padding-sm {
-  @apply py-16 lg:py-20;
+.section-padding { padding-top: var(--space-12); padding-bottom: var(--space-12); }
+.section-padding-sm { padding-top: var(--space-8); padding-bottom: var(--space-8); }
+
+@media (max-width: 768px) {
+  .section-padding { padding-top: var(--space-8); padding-bottom: var(--space-8); }
+  .section-padding-sm { padding-top: var(--space-6); padding-bottom: var(--space-6); }
 }
 
 /* ============================================================
    TARJETAS
    ============================================================ */
 .card-qexal {
-  @apply bg-white dark:bg-surface-dark rounded-2xl shadow-card border border-gray-200 dark:border-gray-700 transition duration-300;
+  @apply bg-white dark:bg-surface-dark transition duration-300;
+  border-radius: var(--radius-card);
+  border: 1px solid #E5E7EB;
+  box-shadow: var(--shadow-card);
 }
-.card-qexal:hover {
-  @apply shadow-hover -translate-y-2;
-}
+html.dark .card-qexal { border-color: #374151; }
+.card-qexal:hover { box-shadow: var(--shadow-card-hover); transform: translateY(-2px); }
 
 /* ============================================================
    MISCELÁNEA
    ============================================================ */
-.badge {
-  @apply font-mono text-xs font-medium uppercase tracking-wider;
-  color: var(--gray);
+.badge { @apply font-mono text-xs font-medium uppercase tracking-wider; color: var(--gray); }
+.text-dark { color: #1A1A1A !important; }
+html.dark .text-dark { color: #E5E7EB !important; }
+.text-gray-soft { color: #4A4A4A !important; }
+html.dark .text-gray-soft { color: #D1D5DB !important; }
+
+/* Listas con checkmarks — espaciado uniforme */
+.check-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
 }
-.text-dark {
-  color: #1A1A1A !important;
+.check-list-item svg {
+  flex-shrink: 0;
+  margin-top: 3px;
 }
-html.dark .text-dark {
-  color: #E5E7EB !important;
+
+/* Animaciones globales */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-.text-gray-soft {
-  color: #4A4A4A !important;
-}
-html.dark .text-gray-soft {
-  color: #D1D5DB !important;
+.animate-fade-in-up {
+  opacity: 0;
+  animation: fade-in-up 0.5s ease-out forwards;
 }
 
 /* Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--teal);
-  border-radius: 4px;
-}
-html.dark ::-webkit-scrollbar-track {
-  background: var(--bg-dark);
-}
-html.dark ::-webkit-scrollbar-thumb {
-  background: var(--amber);
-}
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 4px; }
+html.dark ::-webkit-scrollbar-track { background: var(--bg-dark); }
+html.dark ::-webkit-scrollbar-thumb { background: var(--amber); }
