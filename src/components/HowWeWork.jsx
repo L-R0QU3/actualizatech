@@ -21,7 +21,7 @@ const steps = [
     icon: MessageCircle,
     title: 'Conversamos sobre tu proyecto',
     subtitle: 'Primer contacto y diagnóstico',
-    detail: 'Una llamada sin compromiso para entender tus necesidades, objetivos y presupuesto. Te escucho y te ayudo a definir el alcance inicial. Analizamos tu mercado, competencia y público objetivo para sentar las bases del proyecto.',
+    detail: 'Una llamada sin compromiso para entender tus necesidades, objetivos y presupuesto. Reviso tu mercado, tu competencia y tu público objetivo para sentar las bases del proyecto.',
     duration: '1-2 días',
     badge: 'Descubrimiento'
   },
@@ -30,7 +30,7 @@ const steps = [
     icon: FileText,
     title: 'Te muestro una propuesta personalizada',
     subtitle: 'Diseño y planificación',
-    detail: 'Diseño y funcionalidades adaptadas a tu negocio, con plazos y costos claros. Te presento un prototipo interactivo para que veas cómo quedaría tu sitio antes de empezar a codificar. Incluye wireframes y mockups de alta fidelidad.',
+    detail: 'Diseño y funcionalidades adaptadas a tu negocio, con plazos y costos claros. En proyectos Pro y Empresariales incluyo un prototipo visual (wireframes o mockup de alta fidelidad) antes de programar; en el Plan Básico te muestro una vista previa simple del diseño antes de comenzar.',
     duration: '3-5 días',
     badge: 'Propuesta'
   },
@@ -39,7 +39,7 @@ const steps = [
     icon: Handshake,
     title: 'Acordamos alcance y precio',
     subtitle: 'Cierre del acuerdo',
-    detail: 'Ajustamos los detalles finales y firmamos un acuerdo transparente. No hay costos ocultos ni sorpresas. Definimos el cronograma de entregas, los hitos y las condiciones de pago. Todo queda por escrito para tu tranquilidad.',
+    detail: 'Ajustamos los detalles y firmamos un acuerdo transparente, sin costos ocultos. Definimos cronograma, hitos (en proyectos grandes) y condiciones de pago.',
     duration: '1 día',
     badge: 'Acuerdo'
   },
@@ -48,7 +48,7 @@ const steps = [
     icon: Code,
     title: 'Construyo tu sitio paso a paso',
     subtitle: 'Desarrollo y seguimiento',
-    detail: 'Desarrollo con código limpio y revisión constante, manteniéndote informado en cada etapa. Puedes ver el avance en tiempo real a través de un entorno de pruebas. Priorizamos la calidad, velocidad y seguridad en cada línea de código.',
+    detail: 'Desarrollo con código limpio y revisión constante. Puedes ver los avances en tiempo real a través de un entorno de pruebas.',
     duration: '7-15 días',
     badge: 'Construcción'
   },
@@ -57,7 +57,7 @@ const steps = [
     icon: RefreshCw,
     title: 'Revisamos y ajustamos juntos',
     subtitle: 'Pruebas y mejoras',
-    detail: 'Pruebas y feedback para pulir cada detalle antes del lanzamiento. Hago los cambios que necesites hasta que quedes satisfecho. Realizamos pruebas de usabilidad, rendimiento y compatibilidad en múltiples dispositivos.',
+    detail: 'Pruebo usabilidad, rendimiento y compatibilidad en distintos dispositivos, y pulimos cada detalle según tus comentarios.',
     duration: '2-4 días',
     badge: 'Ajustes'
   },
@@ -66,7 +66,7 @@ const steps = [
     icon: Rocket,
     title: 'Entrega final y capacitación',
     subtitle: 'Lanzamiento y acompañamiento',
-    detail: 'Te entrego el sitio listo y te enseño a administrarlo por ti mismo. Te explico cómo usar el panel de administración, cómo hacer actualizaciones futuras y cómo interpretar las métricas básicas. También te doy soporte post-lanzamiento por 30 días.',
+    detail: 'Te entrego el sitio, te capacito para administrarlo tú mismo, y te acompaño durante 30 días de arranque para resolver dudas de uso. El mantenimiento técnico continuo (hosting, seguridad, backups, monitoreo) es exclusivo del Plan Pro.',
     duration: '1-2 días',
     badge: 'Lanzamiento'
   },
@@ -171,16 +171,18 @@ const HowWeWork = () => {
             ENCABEZADO DE LA SECCIÓN
             ============================================================ */}
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 bg-amber-100 dark:bg-amber-900/30 px-4 py-1.5 rounded-full text-sm font-semibold text-amber-700 dark:text-amber-300 mb-4">
-            <Sparkles size={16} />
-            <span>Nuestro proceso</span>
+          <div className="text-center mb-16">
+          <div className="flex justify-center mb-2">
+            <span className="block w-12 border-t-4" style={{ borderColor: '#D99A35' }}></span>
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-semibold text-[#1A1A1A] dark:text-white">
+          <span className="badge-soft">FAQ</span>
+          <h2 className="h2-section text-[#1A1A1A] dark:text-white mt-2">
             Cómo trabajamos
           </h2>
           <p className="mt-4 text-gray-600 dark:text-gray-300 text-lg font-light max-w-2xl mx-auto">
             Un proceso transparente y colaborativo para que tu proyecto sea un éxito.
           </p>
+        </div>
         </div>
 
         {/* ============================================================

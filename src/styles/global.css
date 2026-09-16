@@ -38,7 +38,7 @@
    ============================================================ */
 :root {
   --fs-h1: 48px;      /* Hero (se mantiene grande) */
-  --fs-h2: 34px;      /* Títulos de sección */
+  --fs-h2: 40px;      /* Títulos de sección */
   --fs-h3: 21px;      /* Subtítulos de bloque */
   --fs-body: 16px;    /* Cuerpo */
   --fs-small: 13px;   /* Etiquetas y notas */
