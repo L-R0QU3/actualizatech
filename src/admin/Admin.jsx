@@ -106,14 +106,14 @@ const Login = () => {
     setBusy(false)
   }
   return (
-    <div className="min-h-screen grid place-items-center bg-gradient-to-br from-[#12305C] to-[#1F6F63] p-6">
+    <div className="min-h-screen grid place-items-center bg-gradient-to-br from-[#0C2740] to-[#0E7C74] p-6">
       <form onSubmit={submit} className={`${card} w-full max-w-sm p-8 space-y-4`}>
-        <p className="text-2xl font-black text-gray-900">Actualiza<span className="text-[#D99A35]">tech</span></p>
+        <p className="text-2xl font-black text-gray-900">Actualiza<span className="text-[#F0A81E]">tech</span></p>
         <p className="text-sm text-gray-500 -mt-2">Panel de administración</p>
         <input className={input} type="email" placeholder="Correo" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required />
         <input className={input} type="password" placeholder="Contraseña" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
         {err && <p className="text-sm text-red-600">{err}</p>}
-        <button disabled={busy} className={`${btn} w-full bg-[#1F6F63] text-white hover:bg-[#155a4f]`}>{busy ? 'Entrando…' : 'Entrar'}</button>
+        <button disabled={busy} className={`${btn} w-full bg-[#0E7C74] text-white hover:bg-[#0B6A63]`}>{busy ? 'Entrando…' : 'Entrar'}</button>
         <a href="/" className="block text-center text-xs text-gray-400 hover:text-gray-600">Volver al sitio</a>
       </form>
     </div>
@@ -247,7 +247,7 @@ const NewLead = ({ onSave }) => {
       <div className="md:col-span-2"><label className="text-xs font-semibold text-gray-600">Origen</label>
         <select className={input} value={f.origen} onChange={set('origen')}>{ORIGENES.map((o) => <option key={o}>{o}</option>)}</select></div>
       <div className="md:col-span-3"><label className="text-xs font-semibold text-gray-600">Problema detectado (para la mini-auditoría)</label><input className={input} value={f.notas} onChange={set('notas')} placeholder="Ej.: solo tiene Instagram, no aparece en Google" /></div>
-      <button className={`${btn} bg-[#1F6F63] text-white hover:bg-[#155a4f]`}><Plus size={16} /> Agregar</button>
+      <button className={`${btn} bg-[#0E7C74] text-white hover:bg-[#0B6A63]`}><Plus size={16} /> Agregar</button>
     </form>
   )
 }
@@ -270,7 +270,7 @@ const Leads = ({ leads, clientes }) => {
       <NewLead onSave={leads.insert} />
       <div className="flex flex-wrap gap-2">
         {[['activos', 'Activos'], ...ESTADOS.map(([k, l]) => [k, l]), ['todos', 'Todos']].map(([k, l]) => (
-          <button key={k} onClick={() => setFilter(k)} className={`rounded-full px-3 py-1 text-sm font-semibold ${filter === k ? 'bg-[#12305C] text-white' : 'bg-white border border-gray-300 text-gray-700'}`}>{l}</button>
+          <button key={k} onClick={() => setFilter(k)} className={`rounded-full px-3 py-1 text-sm font-semibold ${filter === k ? 'bg-[#0C2740] text-white' : 'bg-white border border-gray-300 text-gray-700'}`}>{l}</button>
         ))}
       </div>
       {list.length === 0 && <p className="text-gray-500 text-sm">No hay registros en esta vista.</p>}
@@ -330,7 +330,7 @@ const Clients = ({ clientes }) => {
         <div><label className="text-xs font-semibold text-gray-600">Plan</label><select className={input} value={f.plan} onChange={set('plan')}>{['Landing', 'Sitio Pro', 'Personalizado', 'Otro'].map((p) => <option key={p}>{p}</option>)}</select></div>
         <div><label className="text-xs font-semibold text-gray-600">Monto del proyecto</label><input className={input} type="number" min="0" value={f.monto_proyecto} onChange={set('monto_proyecto')} /></div>
         <div><label className="text-xs font-semibold text-gray-600">Soporte mensual</label><input className={input} type="number" min="0" value={f.mantencion_mensual} onChange={set('mantencion_mensual')} /></div>
-        <button className={`${btn} bg-[#1F6F63] text-white hover:bg-[#155a4f]`}><Plus size={16} /> Agregar cliente</button>
+        <button className={`${btn} bg-[#0E7C74] text-white hover:bg-[#0B6A63]`}><Plus size={16} /> Agregar cliente</button>
       </form>
 
       <div className={`${card} overflow-x-auto`}>
@@ -392,12 +392,12 @@ const Sites = ({ sitios, clientes }) => {
         <div><label className="text-xs font-semibold text-gray-600">Hosting</label>
           <select className={input} value={f.hosting} onChange={set('hosting')}>{['Vercel', 'Cloudflare Pages', 'Netlify', 'Render', 'Otro'].map((h) => <option key={h}>{h}</option>)}</select></div>
         <div><label className="text-xs font-semibold text-gray-600">Vencimiento del dominio</label><input className={input} type="date" value={f.dominio_vence} onChange={set('dominio_vence')} /></div>
-        <button className={`${btn} bg-[#1F6F63] text-white hover:bg-[#155a4f]`}><Plus size={16} /> Agregar sitio</button>
+        <button className={`${btn} bg-[#0E7C74] text-white hover:bg-[#0B6A63]`}><Plus size={16} /> Agregar sitio</button>
       </form>
 
       <div className="flex items-center justify-between">
         <p className="text-sm text-gray-500">La revisión se hace desde tu navegador. Para alertas automáticas 24/7, conecta los sitios a UptimeRobot (gratis).</p>
-        <button onClick={checkAll} disabled={checking || !sitios.rows.length} className={`${btn} bg-[#12305C] text-white`}>
+        <button onClick={checkAll} disabled={checking || !sitios.rows.length} className={`${btn} bg-[#0C2740] text-white`}>
           <RefreshCw size={15} className={checking ? 'animate-spin' : ''} /> {checking ? 'Revisando…' : 'Revisar todos'}
         </button>
       </div>
@@ -459,9 +459,9 @@ const Dashboard = ({ session }) => {
 
   return (
     <div className="min-h-screen bg-gray-50 text-gray-900">
-      <header className="bg-[#12305C] text-white">
+      <header className="bg-[#0C2740] text-white">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-          <p className="text-xl font-black">Actualiza<span className="text-[#D99A35]">tech</span> <span className="text-sm font-normal text-white/60">· panel</span></p>
+          <p className="text-xl font-black">Actualiza<span className="text-[#F0A81E]">tech</span> <span className="text-sm font-normal text-white/60">· panel</span></p>
           <div className="flex items-center gap-4 text-sm">
             <span className="hidden sm:inline text-white/70">{session.user.email}</span>
             <button onClick={() => supabase.auth.signOut()} className="inline-flex items-center gap-1.5 text-white/80 hover:text-white"><LogOut size={16} /> Salir</button>
@@ -470,9 +470,9 @@ const Dashboard = ({ session }) => {
         <nav className="max-w-6xl mx-auto px-4 flex gap-1 overflow-x-auto">
           {TABS.map(([k, label, Icon]) => (
             <button key={k} onClick={() => setTab(k)}
-              className={`inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 whitespace-nowrap ${tab === k ? 'border-[#D99A35] text-white' : 'border-transparent text-white/60 hover:text-white'}`}>
+              className={`inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 whitespace-nowrap ${tab === k ? 'border-[#F0A81E] text-white' : 'border-transparent text-white/60 hover:text-white'}`}>
               <Icon size={16} /> {label}
-              {k === 'leads' && nuevos > 0 && <span className="rounded-full bg-[#D99A35] text-[#12305C] text-xs px-1.5">{nuevos}</span>}
+              {k === 'leads' && nuevos > 0 && <span className="rounded-full bg-[#F0A81E] text-[#0C2740] text-xs px-1.5">{nuevos}</span>}
             </button>
           ))}
         </nav>

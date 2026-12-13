@@ -1,26 +1,40 @@
 import React, { useState, useEffect } from 'react'
 import { Menu, X, Phone, Sun, Moon } from 'lucide-react'
 import { wa } from '../config'
+import { useLang } from '../i18n'
 
-const navItems = [
-  { label: 'Servicios', href: '#servicios' },
-  { label: 'Proyectos', href: '#proyectos' },
-  { label: 'Precios', href: '#precios' },
-  { label: 'Proceso', href: '#proceso' },
-  { label: 'Sobre mí', href: '#sobre-mi' },
-  { label: 'FAQ', href: '#faq' },
-]
+const HREFS = ['#servicios', '#proyectos', '#precios', '#proceso', '#sobre-mi', '#faq']
+const useNav = () => {
+  const { t } = useLang()
+  return HREFS.map((href, i) => ({ href, label: t.nav.items[i] }))
+}
+
+// Selector de idioma: muestra el idioma al que cambias
+const LangToggle = ({ light }) => {
+  const { lang, setLang, t } = useLang()
+  return (
+    <button
+      onClick={() => setLang(lang === 'es' ? 'en' : 'es')}
+      aria-label={t.nav.language}
+      className={`h-9 px-3 rounded-full text-xs font-bold tracking-wide ring-1 transition ${light ? 'text-white ring-white/30 hover:bg-white/10' : 'text-ink ring-gray-300 hover:bg-gray-100 dark:text-gray-200 dark:ring-white/20 dark:hover:bg-white/10'}`}
+    >
+      {lang === 'es' ? 'EN' : 'ES'}
+    </button>
+  )
+}
 
 const Logo = ({ isSticky }) => (
   <a href="#inicio" className="flex items-center group relative" aria-label="Actualizatech, inicio">
-    <span className={`text-2xl font-black tracking-tight transition-colors duration-300 ${isSticky ? 'text-gray-900 dark:text-white' : 'text-white'}`}>
-      Actualiza<span style={{ color: '#D99A35' }}>tech</span>
+    <span className={`font-heading text-[1.6rem] font-extrabold tracking-[-0.03em] transition-colors duration-300 ${isSticky ? 'text-ink dark:text-white' : 'text-white'}`}>
+      Actualiza<span className={isSticky ? 'text-teal dark:text-amber' : 'text-amber'}>tech</span>
     </span>
   </a>
 )
 
-const DesktopNav = ({ isSticky, activeSection }) => (
-  <nav className="hidden lg:flex items-center gap-2">
+const DesktopNav = ({ isSticky, activeSection }) => {
+  const navItems = useNav()
+  return (
+  <nav className="hidden lg:flex items-center gap-1">
     {navItems.map((item) => {
       const isActive = activeSection === item.href.replace('#', '')
       return (
@@ -32,24 +46,28 @@ const DesktopNav = ({ isSticky, activeSection }) => (
             ${isSticky ? 'text-gray-800 dark:text-gray-200' : 'text-white/90'}
             ${isActive ? 'font-semibold' : ''}
           `}
-          style={isActive ? { color: '#D99A35' } : {}}
+          style={isActive ? { color: isSticky ? '#0E7C74' : '#F0A81E' } : {}}
         >
           {item.label}
           <span
             className={`absolute bottom-1 left-1/2 -translate-x-1/2 h-0.5 rounded-full transition-all duration-300 ${isActive ? 'w-full' : 'w-0'}`}
-            style={{ backgroundColor: '#D99A35' }}
+            style={{ backgroundColor: isSticky ? '#0E7C74' : '#F0A81E' }}
           ></span>
         </a>
       )
     })}
   </nav>
-)
+  )
+}
 
-const DesktopActions = ({ isSticky, dark, toggleDark }) => (
-  <div className="hidden lg:flex items-center gap-4">
+const DesktopActions = ({ isSticky, dark, toggleDark }) => {
+  const { t } = useLang()
+  return (
+  <div className="hidden lg:flex items-center gap-3">
+    <LangToggle light={!isSticky} />
     <button
       onClick={toggleDark}
-      aria-label="Cambiar tema"
+      aria-label={t.nav.theme}
       className={`
         p-2 rounded-full transition-all duration-300
         ${isSticky
@@ -65,19 +83,22 @@ const DesktopActions = ({ isSticky, dark, toggleDark }) => (
       )}
     </button>
     <a
-      href={wa()}
+      href={wa(t.wa.default)}
       target="_blank"
       rel="noopener noreferrer"
       className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full font-bold transition-all duration-300"
-      style={{ backgroundColor: '#D99A35', color: '#12305C' }}
+      style={{ backgroundColor: '#F0A81E', color: '#0C2740' }}
     >
-      <Phone size={16} style={{ color: '#12305C' }} />
-      <span style={{ color: '#12305C' }}>Cotiza gratis</span>
+      <Phone size={16} style={{ color: '#0C2740' }} />
+      <span style={{ color: '#0C2740' }}>{t.nav.cta}</span>
     </a>
   </div>
-)
+  )
+}
 
 const MobileMenu = ({ isOpen, onClose }) => {
+  const { t } = useLang()
+  const navItems = useNav()
   useEffect(() => {
     document.body.style.overflow = isOpen ? 'hidden' : 'unset'
     return () => { document.body.style.overflow = 'unset' }
@@ -90,9 +111,9 @@ const MobileMenu = ({ isOpen, onClose }) => {
       <div className="flex flex-col h-full">
         <div className="flex items-center justify-between p-4 border-b border-white/10">
           <span className="text-xl font-black text-white">
-            Actualiza<span style={{ color: '#D99A35' }}>tech</span>
+            Actualiza<span style={{ color: '#F0A81E' }}>tech</span>
           </span>
-          <button onClick={onClose} className="p-2 rounded-full hover:bg-white/10">
+          <button onClick={onClose} aria-label={t.nav.closeMenu} className="p-2 rounded-full hover:bg-white/10">
             <X size={24} className="text-white" />
           </button>
         </div>
@@ -108,15 +129,15 @@ const MobileMenu = ({ isOpen, onClose }) => {
             </a>
           ))}
           <a
-            href={wa()}
+            href={wa(t.wa.default)}
             target="_blank"
             rel="noopener noreferrer"
             onClick={onClose}
             className="flex items-center gap-3 px-8 py-4 rounded-full text-lg font-bold mt-4"
-            style={{ backgroundColor: '#D99A35', color: '#12305C' }}
+            style={{ backgroundColor: '#F0A81E', color: '#0C2740' }}
           >
-            <Phone size={20} style={{ color: '#12305C' }} />
-            Cotiza gratis por WhatsApp
+            <Phone size={20} style={{ color: '#0C2740' }} />
+            {t.nav.ctaLong}
           </a>
         </nav>
       </div>
@@ -125,6 +146,8 @@ const MobileMenu = ({ isOpen, onClose }) => {
 }
 
 const Header = ({ dark, toggleDark }) => {
+  const { t } = useLang()
+  const navItems = useNav()
   const [isSticky, setIsSticky] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
@@ -155,17 +178,18 @@ const Header = ({ dark, toggleDark }) => {
   return (
     <>
       <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isSticky ? 'bg-white/95 dark:bg-surface-dark/95 backdrop-blur-xl shadow-md' : 'bg-transparent'}`}>
-        <div className="container mx-auto max-w-6xl px-4 lg:px-6">
+        <div className="container mx-auto max-w-6xl px-5 lg:px-6">
           <div className="flex items-center justify-between h-16 lg:h-20">
             <Logo isSticky={isSticky} />
             <DesktopNav isSticky={isSticky} activeSection={activeSection} />
             <DesktopActions isSticky={isSticky} dark={dark} toggleDark={toggleDark} />
 
             {/* Controles móviles */}
-            <div className="lg:hidden flex items-center gap-3">
+            <div className="lg:hidden flex items-center gap-2">
+              <LangToggle light={!isSticky} />
               <button
                 onClick={toggleDark}
-                aria-label="Cambiar tema"
+                aria-label={t.nav.theme}
                 className={`p-2 rounded-full transition-colors ${isSticky ? 'text-gray-700 dark:text-gray-300' : 'text-white'}`}
               >
                 {dark ? (
@@ -176,7 +200,7 @@ const Header = ({ dark, toggleDark }) => {
               </button>
               <button
                 onClick={() => setIsMobileMenuOpen(true)}
-                aria-label="Abrir menú"
+                aria-label={t.nav.openMenu}
                 className={`p-2 rounded-lg transition-colors ${isSticky ? 'text-gray-700 dark:text-gray-300' : 'text-white'}`}
               >
                 <Menu size={24} />

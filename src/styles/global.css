@@ -3,262 +3,163 @@
 @tailwind utilities;
 
 /* ============================================================
-   VARIABLES DE MARCA
+   PALETA "PUERTO" (inspirada en Valparaíso)
+   tinta: azul del puerto · mar: verde agua · cerro: amarillo de las casas
    ============================================================ */
 :root {
-  --navy: #12305C;
-  --navy-light: #1B4F96;
-  --amber: #D99A35;
-  --teal: #1F6F63;
-  --ink: #1B1F27;
-  --gray: #5B6472;
-  --bg: #F1F3F6;
-  --white: #FFFFFF;
+  --navy: #0C2740;
+  --navy-light: #164A73;
+  --amber: #F0A81E;
+  --amber-ink: #8A5A00;
+  --teal: #0E7C74;
+  --ink: #14202B;
+  --gray: #4C5864;
+  --bg: #EDF1F4;
   --surface: #FFFFFF;
-  --bg-dark: #0B1220;
-  --surface-dark: #1A2740;
-  --text-dark: #E5E7EB;
+  --bg-dark: #08141F;
+  --surface-dark: #10243A;
+  --text-dark: #E6ECF1;
+
+  --fs-h2: clamp(1.9rem, 1.3rem + 2.2vw, 2.75rem);
+  --fs-h3: 1.3rem;
+  --fs-small: 0.8125rem;
+
+  --radius-card: 14px;
+  --radius-btn: 999px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
 /* ============================================================
-   ESCALA DE ESPACIADO (múltiplos de 8px)
-   ============================================================ */
-:root {
-  --space-1: 8px;
-  --space-2: 16px;
-  --space-3: 24px;
-  --space-4: 32px;
-  --space-6: 48px;
-  --space-8: 64px;
-  --space-12: 96px;
-}
-
-/* ============================================================
-   ESCALA TIPOGRÁFICA CONSISTENTE
-   ============================================================ */
-:root {
-  --fs-h1: 48px;      /* Hero (se mantiene grande) */
-  --fs-h2: 40px;      /* Títulos de sección */
-  --fs-h3: 21px;      /* Subtítulos de bloque */
-  --fs-body: 16px;    /* Cuerpo */
-  --fs-small: 13px;   /* Etiquetas y notas */
-}
-
-/* ============================================================
-   BORDES Y SOMBRAS CONSISTENTES
-   ============================================================ */
-:root {
-  --radius-card: 12px;
-  --radius-btn: 8px;
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08);
-  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-/* ============================================================
-   RESET Y BASE
+   BASE
    ============================================================ */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-  /* Offset para header fijo: ~80px en desktop, 64px en móvil */
-  scroll-padding-top: 80px;
-}
-
-@media (max-width: 1024px) {
-  html { scroll-padding-top: 64px; }
-}
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+@media (max-width: 1024px) { html { scroll-padding-top: 68px; } }
 
 body {
-  font-family: 'Open Sans', 'Assistant', sans-serif;
-  font-size: var(--fs-body);
+  font-family: 'Figtree Variable', system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.65;
   background-color: var(--bg);
-  color: #1A1A1A;
-  line-height: 1.7;
-  transition: background-color 0.3s, color 0.3s;
-  font-weight: 300;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  transition: background-color .3s, color .3s;
 }
 
+img, svg { max-width: 100%; }
 a { text-decoration: none; color: inherit; }
 button { cursor: pointer; font-family: inherit; }
 
-/* ============================================================
-   TIPOGRAFÍA
-   ============================================================ */
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Assistant', sans-serif;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+h1, h2, h3, h4 {
+  font-family: 'Bricolage Grotesque Variable', 'Figtree Variable', sans-serif;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
+h3 { font-size: var(--fs-h3); line-height: 1.25; }
+p { text-wrap: pretty; }
 
-h1 { font-size: var(--fs-h1); }
-h2 { font-size: var(--fs-h2); }
-h3 { font-size: var(--fs-h3); }
-
-/* Utilidad para forzar tamaño de H2 en secciones */
 .h2-section {
-  font-family: 'Assistant', sans-serif;
+  font-family: 'Bricolage Grotesque Variable', 'Figtree Variable', sans-serif;
   font-size: var(--fs-h2) !important;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-
-/* Utilidad para forzar tamaño de H3 en bloques */
-.h3-block {
-  font-family: 'Assistant', sans-serif;
-  font-size: var(--fs-h3) !important;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-/* Texto pequeño consistente */
-.text-small {
-  font-size: var(--fs-small) !important;
-  line-height: 1.5;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
 }
 
 /* ============================================================
-   ESTADOS DE FOCO (accesibilidad)
+   FOCO VISIBLE
    ============================================================ */
 *:focus { outline: none; }
-
 *:focus-visible {
   outline: 2px solid var(--amber);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-  outline: 2px solid var(--amber);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 4px rgba(217, 154, 53, 0.2);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 /* ============================================================
    MODO OSCURO
    ============================================================ */
-html.dark { background-color: var(--bg-dark); }
+html.dark { background-color: var(--bg-dark); color-scheme: dark; }
 html.dark body { background-color: var(--bg-dark); color: var(--text-dark); }
-html.dark .surface { background-color: var(--surface-dark); }
 
 /* ============================================================
-   BOTONES (radius 8px, flat)
+   BOTONES
    ============================================================ */
-.btn-primary {
-  @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-bold text-white transition duration-200;
-  border-radius: var(--radius-btn);
-  background-color: var(--teal);
+.btn-primary, .btn-amber, .btn-outline {
+  @apply inline-flex items-center justify-center gap-2 px-6 font-semibold;
   height: 48px;
-}
-.btn-primary:hover { background-color: #155a4f; }
-
-.btn-amber {
-  @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-bold transition duration-200;
   border-radius: var(--radius-btn);
-  background-color: var(--amber);
-  color: var(--navy);
-  height: 48px;
+  transition: transform .25s var(--ease), background-color .2s, color .2s, box-shadow .25s var(--ease);
 }
-.btn-amber:hover { background-color: #c78a2c; }
-
-.btn-outline {
-  @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-bold transition duration-200;
-  border-radius: var(--radius-btn);
-  color: var(--ink);
-  border: 2px solid var(--ink);
-  background: transparent;
-  height: 48px;
-}
-html.dark .btn-outline { color: var(--text-dark); border-color: var(--text-dark); }
-.btn-outline:hover { background-color: var(--ink); color: #fff; }
-html.dark .btn-outline:hover { background-color: var(--text-dark); color: var(--bg-dark); }
-
-/* ============================================================
-   SOMBRAS Y RADIOS
-   ============================================================ */
-.shadow-card { box-shadow: var(--shadow-card); }
-.shadow-hover { box-shadow: var(--shadow-card-hover); }
-.shadow-amber { box-shadow: 0 4px 14px rgba(217, 154, 53, 0.2); }
-
-.radius-card { border-radius: var(--radius-card); }
-.radius-btn { border-radius: var(--radius-btn); }
-
-/* ============================================================
-   BADGE DECORATIVO
-   ============================================================ */
-.badge-soft {
-  @apply inline-block px-4 py-1 rounded-full text-sm font-semibold;
-  background-color: rgba(217, 154, 53, 0.15);
-  color: var(--amber);
-  font-size: var(--fs-small);
-}
-html.dark .badge-soft {
-  background-color: rgba(217, 154, 53, 0.25);
-  color: #e8b860;
-}
-
-/* ============================================================
-   SECCIONES (espaciado consistente)
-   ============================================================ */
-.section-padding { padding-top: var(--space-12); padding-bottom: var(--space-12); }
-.section-padding-sm { padding-top: var(--space-8); padding-bottom: var(--space-8); }
-
-@media (max-width: 768px) {
-  .section-padding { padding-top: var(--space-8); padding-bottom: var(--space-8); }
-  .section-padding-sm { padding-top: var(--space-6); padding-bottom: var(--space-6); }
-}
+.btn-primary { background-color: var(--teal); color: #fff; }
+.btn-primary:hover { background-color: #0B6A63; }
+.btn-amber { background-color: var(--amber); color: var(--navy); }
+.btn-amber:hover { background-color: #F5BC4B; box-shadow: 0 10px 24px -10px rgba(240,168,30,.7); }
+.btn-outline { color: var(--ink); border: 1.5px solid #C9D1D9; background: transparent; }
+.btn-outline:hover { border-color: var(--ink); }
+html.dark .btn-outline { color: var(--text-dark); border-color: #36414C; }
+html.dark .btn-outline:hover { border-color: var(--text-dark); }
+.btn-primary:active, .btn-amber:active, .btn-outline:active { transform: scale(.97); }
 
 /* ============================================================
    TARJETAS
    ============================================================ */
 .card-qexal {
-  @apply bg-white dark:bg-surface-dark transition duration-300;
+  @apply bg-white dark:bg-surface-dark;
   border-radius: var(--radius-card);
-  border: 1px solid #E5E7EB;
-  box-shadow: var(--shadow-card);
+  border: 1px solid #E1E6EB;
 }
-html.dark .card-qexal { border-color: #374151; }
-.card-qexal:hover { box-shadow: var(--shadow-card-hover); transform: translateY(-2px); }
+html.dark .card-qexal { border-color: #1E3A55; }
+
+.badge-soft {
+  @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-semibold;
+  font-size: var(--fs-small);
+  background-color: #FEF6E4;
+  color: var(--amber-ink);
+}
+html.dark .badge-soft { background-color: rgba(240,168,30,.16); color: #F5BC4B; }
 
 /* ============================================================
-   MISCELÁNEA
+   SECCIONES
    ============================================================ */
-.badge { @apply font-mono text-xs font-medium uppercase tracking-wider; color: var(--gray); }
-.text-dark { color: #1A1A1A !important; }
-html.dark .text-dark { color: #E5E7EB !important; }
-.text-gray-soft { color: #4A4A4A !important; }
-html.dark .text-gray-soft { color: #D1D5DB !important; }
-
-/* Listas con checkmarks — espaciado uniforme */
-.check-list-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-.check-list-item svg {
-  flex-shrink: 0;
-  margin-top: 3px;
+.section-padding { padding-top: 112px; padding-bottom: 112px; }
+.section-padding-sm { padding-top: 72px; padding-bottom: 72px; }
+@media (max-width: 768px) {
+  .section-padding { padding-top: 72px; padding-bottom: 72px; }
+  .section-padding-sm { padding-top: 56px; padding-bottom: 56px; }
 }
 
-/* Animaciones globales */
-@keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.animate-fade-in-up {
-  opacity: 0;
-  animation: fade-in-up 0.5s ease-out forwards;
+.check-list-item { display: flex; align-items: flex-start; gap: 12px; }
+.check-list-item svg { flex-shrink: 0; margin-top: 4px; }
+
+/* ============================================================
+   CURVAS DE NIVEL (fondo del hero: los cerros de Valparaíso)
+   ============================================================ */
+.contours path { fill: none; stroke: rgba(255,255,255,.07); stroke-width: 1.2; }
+.contours path:nth-child(5n) { stroke: rgba(240,168,30,.16); }
+
+
+/* ============================================================
+   MOVIMIENTO REDUCIDO
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
 }
 
 /* Scrollbar */
-::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: #94A0AD; border-radius: 10px; border: 2px solid var(--bg); }
 html.dark ::-webkit-scrollbar-track { background: var(--bg-dark); }
-html.dark ::-webkit-scrollbar-thumb { background: var(--amber); }
+html.dark ::-webkit-scrollbar-thumb { border-color: var(--bg-dark); background: #36414C; }

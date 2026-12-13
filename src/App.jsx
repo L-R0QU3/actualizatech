@@ -12,6 +12,7 @@ import Footer from './components/Footer'
 import CookieBanner from './components/CookieBanner'
 import BackToTop from './components/BackToTop'
 import WhatsAppFloat from './components/WhatsAppFloat'
+import { LangProvider, useLang } from './i18n'
 
 // El panel admin se descarga solo cuando entras a /admin
 const Admin = lazy(() => import('./admin/Admin'))
@@ -34,6 +35,15 @@ function useTheme() {
   return [dark, toggleDark]
 }
 
+const SkipLink = () => {
+  const { t } = useLang()
+  return (
+    <a href="#servicios" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] bg-white px-4 py-2 rounded">
+      {t.nav.skip}
+    </a>
+  )
+}
+
 function App() {
   const [dark, toggleDark] = useTheme()
 
@@ -46,10 +56,8 @@ function App() {
   }
 
   return (
-    <>
-      <a href="#servicios" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] bg-white px-4 py-2 rounded">
-        Saltar al contenido
-      </a>
+    <LangProvider>
+      <SkipLink />
       <Header dark={dark} toggleDark={toggleDark} />
       <main>
         <Hero />
@@ -65,7 +73,7 @@ function App() {
       <CookieBanner />
       <BackToTop />
       <WhatsAppFloat />
-    </>
+    </LangProvider>
   )
 }
 

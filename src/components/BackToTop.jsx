@@ -1,7 +1,9 @@
+import { useLang } from '../i18n'
 import React, { useState, useEffect } from 'react'
 import { ArrowUp } from 'lucide-react'
 
 const BackToTop = () => {
+  const { lang } = useLang()
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
@@ -19,7 +21,7 @@ const BackToTop = () => {
   return (
     <button
       onClick={scrollToTop}
-      aria-label="Volver arriba"
+      aria-label={lang === 'en' ? 'Back to top' : 'Volver arriba'}
       className={`
         fixed bottom-24 right-6 z-40 w-12 h-12 rounded-full
         flex items-center justify-center
@@ -31,7 +33,7 @@ const BackToTop = () => {
         }
       `}
       style={{
-        backgroundColor: '#12305C',
+        backgroundColor: '#0C2740',
         boxShadow: '0 4px 14px rgba(18, 48, 92, 0.35)',
       }}
     >

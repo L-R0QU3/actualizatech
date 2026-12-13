@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react'
 import PrivacyModal from './PrivacyModal.jsx'
+import { useLang } from '../i18n'
 
 const CookieBanner = () => {
+  const { t } = useLang()
   const [visible, setVisible] = useState(false)
   const [showPrivacy, setShowPrivacy] = useState(false)
 
@@ -20,23 +22,22 @@ const CookieBanner = () => {
   return (
     <>
       <div className="fixed bottom-4 left-4 max-w-xs mr-4 bg-white dark:bg-surface-dark shadow-2xl rounded-2xl p-4 border border-gray-200 dark:border-gray-700 z-50">
-        <p className="text-sm text-[#1A1A1A] dark:text-white font-light">
-          Este sitio no usa cookies de seguimiento ni de publicidad. Solo guarda en tu navegador tus preferencias, como el modo claro u oscuro.
+        <p className="text-sm text-ink dark:text-white">
+          {t.cookie.text}
         </p>
         <div className="mt-3 flex items-center gap-3">
           <button
             onClick={accept}
             className="text-white px-4 py-2 rounded-full text-sm font-bold transition"
-            style={{ backgroundColor: '#1F6F63' }}
+            style={{ backgroundColor: '#0E7C74' }}
           >
-            Entendido
+            {t.cookie.ok}
           </button>
           <button
             onClick={() => setShowPrivacy(true)}
-            className="text-sm font-medium hover:underline"
-            style={{ color: '#D99A35' }}
+            className="text-sm font-medium hover:underline text-teal dark:text-amber"
           >
-            Más información
+            {t.cookie.more}
           </button>
         </div>
       </div>

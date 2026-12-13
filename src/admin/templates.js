@@ -12,7 +12,7 @@ export const TEMPLATES = [
   {
     id: 'respuesta',
     label: 'Respuesta a consulta del sitio',
-    text: 'Hola {nombre}, soy Luis de Actualizatech. Recibí tu consulta, ¡gracias por escribir! ¿Te acomoda una videollamada de 20 minutos por Meet para entender bien lo que necesita {negocio}? Dime qué día y hora te sirve.',
+    text: 'Hola {nombre}, soy Luis de Actualizatech. Recibí tu consulta, ¡gracias por escribir! Para entender bien lo que necesita {negocio}, ¿me cuentas por aquí a qué se dedican, qué te gustaría mostrar y si ya tienen dominio o fotos? Con eso te envío una propuesta.',
   },
   {
     id: 'seguimiento',
