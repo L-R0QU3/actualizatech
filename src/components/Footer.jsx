@@ -1,122 +1,86 @@
-import React from 'react'
-import { Github, Twitter, Linkedin } from 'lucide-react'
+import React, { useState } from 'react'
+import { Github, Linkedin, Instagram, Mail, Phone } from 'lucide-react'
+import PrivacyModal from './PrivacyModal'
+import { SITE, wa } from '../config'
+
+const cols = [
+  {
+    title: 'Servicios',
+    links: [
+      ['Sitios web', '#servicios'],
+      ['Asistente de WhatsApp', '#servicios'],
+      ['Sistemas a medida', '#servicios'],
+      ['Precios', '#precios'],
+    ],
+  },
+  {
+    title: 'Actualizatech',
+    links: [
+      ['Proyectos', '#proyectos'],
+      ['Cómo trabajo', '#proceso'],
+      ['Sobre mí', '#sobre-mi'],
+      ['Preguntas frecuentes', '#faq'],
+    ],
+  },
+]
 
 const Footer = () => {
-  const openPrivacy = () => {
-    window.dispatchEvent(new CustomEvent('open-privacy'))
-  }
+  const [privacy, setPrivacy] = useState(false)
+  const social = [
+    [SITE.instagram, Instagram, 'Instagram'],
+    [SITE.linkedin, Linkedin, 'LinkedIn'],
+    [SITE.github, Github, 'GitHub'],
+  ].filter(([href]) => href)
 
   return (
     <footer className="bg-navy text-white/80 pt-16 pb-8">
       <div className="container mx-auto max-w-6xl px-4 lg:px-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
-          {/* Columna 1: Marca */}
           <div className="col-span-2 md:col-span-1">
-            <h3 className="text-2xl font-heading font-bold text-white">
+            <p className="text-2xl font-heading font-bold text-white">
               Actualiza<span style={{ color: '#D99A35' }}>tech</span>
-            </h3>
-            <p className="text-sm mt-2 text-white/60 max-w-xs font-light">
-              Soluciones digitales para hacer crecer tu negocio. Sin plantillas, sin intermediarios.
             </p>
-            <div className="flex gap-4 mt-4">
-              <a href="#" aria-label="GitHub" className="text-white/60 hover:text-amber-400 transition-colors">
-                <Github size={20} />
-              </a>
-              <a href="#" aria-label="Twitter" className="text-white/60 hover:text-amber-400 transition-colors">
-                <Twitter size={20} />
-              </a>
-              <a href="#" aria-label="LinkedIn" className="text-white/60 hover:text-amber-400 transition-colors">
-                <Linkedin size={20} />
-              </a>
+            <p className="text-sm mt-2 text-white/60 max-w-xs font-light">
+              Soluciones digitales para hacer crecer tu negocio.
+            </p>
+            <div className="flex gap-4 mt-5">
+              {social.map(([href, Icon, label]) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}
+                  className="text-white/60 hover:text-amber-400 transition-colors">
+                  <Icon size={20} />
+                </a>
+              ))}
             </div>
           </div>
 
-          {/* Columna 2: Empresa */}
-          <div>
-            <h4 className="font-heading font-semibold text-white mb-4 text-sm uppercase tracking-wider">
-              Empresa
-            </h4>
-            <ul className="space-y-2.5 text-sm font-light">
-              <li>
-                <a href="#about" className="text-white/60 hover:text-amber-400 transition-colors">
-                  Sobre mí
-                </a>
-              </li>
-              <li>
-                <a href="#how" className="text-white/60 hover:text-amber-400 transition-colors">
-                  Cómo trabajamos
-                </a>
-              </li>
-              <li>
-                <a href="#trust" className="text-white/60 hover:text-amber-400 transition-colors">
-                  Confianza
-                </a>
-              </li>
-            </ul>
-          </div>
+          {cols.map((c) => (
+            <div key={c.title}>
+              <p className="text-white font-semibold mb-4">{c.title}</p>
+              <ul className="space-y-2 text-sm">
+                {c.links.map(([label, href]) => (
+                  <li key={label}><a href={href} className="text-white/60 hover:text-amber-400 transition-colors">{label}</a></li>
+                ))}
+              </ul>
+            </div>
+          ))}
 
-          {/* Columna 3: Servicios */}
           <div>
-            <h4 className="font-heading font-semibold text-white mb-4 text-sm uppercase tracking-wider">
-              Servicios
-            </h4>
-            <ul className="space-y-2.5 text-sm font-light">
-              <li>
-                <a href="#servicios" className="text-white/60 hover:text-amber-400 transition-colors">
-                  Servicios
-                </a>
-              </li>
-              <li>
-                <a href="#precios" className="text-white/60 hover:text-amber-400 transition-colors">
-                  Planes
-                </a>
-              </li>
-              <li>
-                <a href="#comparativa" className="text-white/60 hover:text-amber-400 transition-colors">
-                  Comparativa
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Columna 4: Soporte */}
-          <div>
-            <h4 className="font-heading font-semibold text-white mb-4 text-sm uppercase tracking-wider">
-              Soporte
-            </h4>
-            <ul className="space-y-2.5 text-sm font-light">
-              <li>
-                <a href="#faq" className="text-white/60 hover:text-amber-400 transition-colors">
-                  FAQ
-                </a>
-              </li>
-              <li>
-                <a href="#contacto" className="text-white/60 hover:text-amber-400 transition-colors">
-                  Contacto
-                </a>
-              </li>
-              <li>
-                <button
-                  onClick={openPrivacy}
-                  className="text-white/60 hover:text-amber-400 transition-colors text-left"
-                >
-                  Política de privacidad
-                </button>
-              </li>
+            <p className="text-white font-semibold mb-4">Contacto</p>
+            <ul className="space-y-2 text-sm">
+              <li><a href={wa()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-white/60 hover:text-amber-400"><Phone size={14} /> {SITE.whatsappDisplay}</a></li>
+              <li><a href={`mailto:${SITE.email}`} className="inline-flex items-center gap-2 text-white/60 hover:text-amber-400 break-all"><Mail size={14} /> {SITE.email}</a></li>
+              <li className="text-white/60">Online, para todo Chile</li>
+              <li><button onClick={() => setPrivacy(true)} className="text-white/60 hover:text-amber-400 underline-offset-2 hover:underline">Política de privacidad</button></li>
             </ul>
           </div>
         </div>
 
-        {/* Línea inferior */}
-        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-3">
-          <p className="text-xs text-white/40 font-light">
-            © {new Date().getFullYear()} Actualizatech. Todos los derechos reservados.
-          </p>
-          <p className="text-xs text-white/40 font-light">
-            Atención remota · Alcance nacional, Chile
-          </p>
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-2 text-xs text-white/50">
+          <p>© {new Date().getFullYear()} Actualizatech · Luis Roque</p>
+          <p>Hecho a mano con React y Tailwind CSS</p>
         </div>
       </div>
+      <PrivacyModal isOpen={privacy} onClose={() => setPrivacy(false)} />
     </footer>
   )
 }

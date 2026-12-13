@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react'
 import { X } from 'lucide-react'
+import { SITE } from '../config'
 
 const PrivacyModal = ({ isOpen, onClose }) => {
   // Bloquear scroll del body cuando el modal está abierto
@@ -46,26 +47,16 @@ const PrivacyModal = ({ isOpen, onClose }) => {
         </div>
 
         {/* Contenido */}
-        <div className="space-y-4">
-          <p className="text-gray-600 dark:text-gray-300 leading-relaxed font-light">
-            <strong style={{ color: '#D99A35' }}>
-              Este sitio opera en cumplimiento de la Ley N° 21.719 sobre Protección de Datos Personales de Chile, vigente desde el 1 de diciembre de 2026.
-            </strong>
-          </p>
-
-          <p className="text-gray-600 dark:text-gray-300 leading-relaxed font-light">
-            En Actualizatech respetamos tu privacidad. Los datos que nos proporcionas a través de este sitio web (nombre, correo electrónico, mensaje) son utilizados únicamente para responder a tus consultas y brindarte información sobre nuestros servicios. No compartimos tus datos con terceros, ni los utilizamos para fines de marketing sin tu consentimiento explícito.
-          </p>
-
-          <p className="text-gray-600 dark:text-gray-300 leading-relaxed font-light">
-            Puedes solicitar la eliminación de tus datos en cualquier momento escribiendo a{' '}
-            <a href="mailto:hola@actualizatech.cl" className="underline" style={{ color: '#1F6F63' }}>
-              hola@actualizatech.cl
-            </a>.
-          </p>
-
-          <p className="text-sm text-gray-400 dark:text-gray-500 font-light pt-4 border-t border-gray-100 dark:border-gray-800">
-            Última actualización: {new Date().toLocaleDateString('es-CL')}
+        <div className="space-y-4 text-gray-600 dark:text-gray-300 leading-relaxed font-light">
+          <p><strong className="font-semibold text-[#1A1A1A] dark:text-white">Responsable:</strong> Luis Roque (Actualizatech). Contacto: <a href={`mailto:${SITE.email}`} className="underline" style={{ color: '#1F6F63' }}>{SITE.email}</a>.</p>
+          <p><strong className="font-semibold text-[#1A1A1A] dark:text-white">Qué datos recojo:</strong> solo los que escribes en el formulario de contacto (nombre, negocio, WhatsApp o correo y tu mensaje), o los que me envías por WhatsApp.</p>
+          <p><strong className="font-semibold text-[#1A1A1A] dark:text-white">Para qué:</strong> responder tu consulta y, si lo deseas, enviarte una propuesta. No vendo ni comparto tus datos, y no los uso para publicidad.</p>
+          <p><strong className="font-semibold text-[#1A1A1A] dark:text-white">Dónde se guardan:</strong> en una base de datos protegida (Supabase) a la que solo yo tengo acceso.</p>
+          <p><strong className="font-semibold text-[#1A1A1A] dark:text-white">Por cuánto tiempo:</strong> hasta 12 meses si no llegamos a trabajar juntos; si eres cliente, mientras dure la relación comercial.</p>
+          <p><strong className="font-semibold text-[#1A1A1A] dark:text-white">Tus derechos:</strong> puedes pedir acceder, corregir o borrar tus datos, u oponerte a su uso, escribiendo al correo indicado.</p>
+          <p><strong className="font-semibold text-[#1A1A1A] dark:text-white">Cookies:</strong> este sitio no usa cookies de seguimiento ni de publicidad. Solo guarda en tu navegador preferencias como el modo de color.</p>
+          <p className="text-sm text-gray-400 dark:text-gray-500 pt-4 border-t border-gray-100 dark:border-gray-800">
+            Última actualización: diciembre de 2026. Esta política sigue la Ley 19.628 y se ajustará a la Ley 21.719 antes de su entrada en vigencia.
           </p>
         </div>
       </div>

@@ -1,30 +1,43 @@
 import React, { useState } from 'react'
 import { ChevronDown, ChevronUp } from 'lucide-react'
+import SectionTitle from './SectionTitle'
 
 const faqs = [
   {
-    q: '¿El dominio es mío o de la agencia?',
-    a: 'El dominio siempre se registra a tu nombre. Tú eres el propietario legal y puedes transferirlo, renovarlo o cambiarlo cuando quieras. Yo solo te ayudo con la configuración inicial.'
+    q: '¿Cuánto demora mi sitio?',
+    a: 'Una landing queda publicada en unos 7 días hábiles desde que recibo tus textos, fotos y logo. Un Sitio Pro con panel toma de 2 a 3 semanas. Si te falta material, te ayudo a prepararlo.'
   },
   {
-    q: '¿Qué incluye el mantenimiento del Plan Pro?',
-    a: 'Incluye hosting con certificado SSL, actualizaciones de seguridad proactivas, backups semanales automatizados, monitoreo de caídas con SLA, y soporte prioritario por correo y WhatsApp.'
+    q: '¿El dominio es mío?',
+    a: 'Sí, siempre. El dominio (por ejemplo tunegocio.cl) se inscribe en NIC Chile con tu nombre y tu RUT como titular, y va incluido el primer año. Puedes comprarlo tú mismo con mi guía o lo compro yo por ti, siempre a tu nombre.'
   },
   {
-    q: '¿Cuánto tiempo toma construir un sitio?',
-    a: 'De 5 a 10 días hábiles para una landing page básica. Para proyectos más grandes (sistemas a medida, tiendas online, integraciones con APIs), te confirmo el plazo exacto en la cotización.'
+    q: '¿Qué significa precio de lanzamiento?',
+    a: 'Estoy partiendo con Actualizatech y quiero mis primeros casos reales. Por eso los primeros clientes pagan menos, a cambio de una opinión sincera y permiso para mostrar el resultado. Después rige el precio regular que ves en cada plan.'
   },
   {
-    q: '¿Por qué no usan WordPress?',
-    a: 'Porque construyo código a medida para crear sitios más rápidos, seguros y sin dependencia de plugins de terceros que pueden romperse o quedar obsoletos, asegurando mayor estabilidad a largo plazo.'
+    q: '¿Puedo editar mi sitio después?',
+    a: 'Con el Sitio Pro, sí: tienes un panel simple para cambiar textos, fotos y noticias, y te enseño a usarlo por videollamada. Con la Landing, me pides el cambio y lo hago: cada cambio por pedido cuesta $9.990.'
   },
   {
-    q: '¿Usan inteligencia artificial para generar código?',
-    a: 'Uso la IA como herramienta de apoyo para agilizar tareas repetitivas o sugerir soluciones, pero reviso, ajusto y optimizo manualmente cada línea de código final antes de entregarlo.'
+    q: '¿Hay pagos mensuales obligatorios?',
+    a: 'No. El primer año incluye dominio, hosting y certificado SSL. Desde el segundo año hay una renovación anual de $39.990 que cubre todo eso más el respaldo de tu sitio. Los cambios se pagan solo cuando los pides.'
   },
   {
-    q: '¿Puedo cambiar de proveedor después?',
-    a: 'Por supuesto. Al finalizar el proyecto te entrego el código fuente completo, la base de datos, documentación técnica y las credenciales de acceso, sin cláusulas de permanencia.'
+    q: '¿Todo es online? ¿Atiendes fuera de la Región de Valparaíso?',
+    a: 'Sí. Las reuniones son por Google Meet o videollamada de WhatsApp, así que trabajo con negocios de todo Chile.'
+  },
+  {
+    q: '¿Cómo se paga?',
+    a: '50% al comenzar y 50% al publicar, por transferencia. Emito boleta de honorarios. Antes de partir firmamos un contrato simple con el alcance, los plazos y el precio.'
+  },
+  {
+    q: '¿Usas inteligencia artificial?',
+    a: 'Sí, como herramienta de apoyo para avanzar más rápido. Pero el diseño lo pienso para tu marca y reviso y pruebo todo el código antes de entregarlo.'
+  },
+  {
+    q: '¿Qué pasa si quiero cambiarme de proveedor?',
+    a: 'Te entrego el código, los accesos y una guía para que otra persona pueda continuar. Tu sitio no queda amarrado a mí.'
   },
 ]
 
@@ -33,17 +46,9 @@ const FAQ = () => {
   const toggle = (index) => setOpenIndex(openIndex === index ? null : index)
 
   return (
-    <section id="faq" className="section-padding bg-[#F1F3F6] dark:bg-surface-dark/60 transition-colors">
+    <section id="faq" className="section-padding bg-white dark:bg-surface-dark transition-colors">
       <div className="container mx-auto max-w-4xl px-4 lg:px-6">
-        <div className="text-center mb-16">
-          <div className="flex justify-center mb-2">
-            <span className="block w-12 border-t-4" style={{ borderColor: '#D99A35' }}></span>
-          </div>
-          <span className="badge-soft">FAQ</span>
-          <h2 className="h2-section text-[#1A1A1A] dark:text-white mt-2">
-            Preguntas frecuentes
-          </h2>
-        </div>
+        <SectionTitle badge="FAQ" title="Preguntas" highlight="frecuentes" />
 
         <div className="space-y-4">
           {faqs.map((item, i) => (
@@ -53,6 +58,7 @@ const FAQ = () => {
             >
               <button
                 onClick={() => toggle(i)}
+                aria-expanded={openIndex === i}
                 className="w-full px-6 py-5 flex justify-between items-center text-left font-semibold text-[#1A1A1A] dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800/50 transition"
               >
                 <span className="text-lg">{item.q}</span>

@@ -1,15 +1,18 @@
 import React, { useState, useEffect } from 'react'
 import { Menu, X, Phone, Sun, Moon } from 'lucide-react'
+import { wa } from '../config'
 
 const navItems = [
   { label: 'Servicios', href: '#servicios' },
+  { label: 'Proyectos', href: '#proyectos' },
   { label: 'Precios', href: '#precios' },
+  { label: 'Proceso', href: '#proceso' },
+  { label: 'Sobre mí', href: '#sobre-mi' },
   { label: 'FAQ', href: '#faq' },
-  { label: 'Contacto', href: '#contacto' },
 ]
 
 const Logo = ({ isSticky }) => (
-  <a href="/" className="flex items-center group relative">
+  <a href="#inicio" className="flex items-center group relative" aria-label="Actualizatech, inicio">
     <span className={`text-2xl font-black tracking-tight transition-colors duration-300 ${isSticky ? 'text-gray-900 dark:text-white' : 'text-white'}`}>
       Actualiza<span style={{ color: '#D99A35' }}>tech</span>
     </span>
@@ -62,14 +65,14 @@ const DesktopActions = ({ isSticky, dark, toggleDark }) => (
       )}
     </button>
     <a
-      href="https://wa.me/56912345678"
+      href={wa()}
       target="_blank"
       rel="noopener noreferrer"
       className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full font-bold transition-all duration-300"
       style={{ backgroundColor: '#D99A35', color: '#12305C' }}
     >
       <Phone size={16} style={{ color: '#12305C' }} />
-      <span style={{ color: '#12305C' }}>WhatsApp</span>
+      <span style={{ color: '#12305C' }}>Cotiza gratis</span>
     </a>
   </div>
 )
@@ -105,7 +108,7 @@ const MobileMenu = ({ isOpen, onClose }) => {
             </a>
           ))}
           <a
-            href="https://wa.me/56912345678"
+            href={wa()}
             target="_blank"
             rel="noopener noreferrer"
             onClick={onClose}
@@ -113,7 +116,7 @@ const MobileMenu = ({ isOpen, onClose }) => {
             style={{ backgroundColor: '#D99A35', color: '#12305C' }}
           >
             <Phone size={20} style={{ color: '#12305C' }} />
-            WhatsApp
+            Cotiza gratis por WhatsApp
           </a>
         </nav>
       </div>

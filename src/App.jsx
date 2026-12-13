@@ -1,69 +1,70 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, lazy, Suspense } from 'react'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import Services from './components/Services'
-import Comparison from './components/Comparison'
-import Features from './components/Features'
-import CTA from './components/CTA'
+import Projects from './components/Projects'
 import HowWeWork from './components/HowWeWork'
 import Pricing from './components/Pricing'
-import WhyUs from './components/WhyUs'
 import About from './components/About'
-import Trust from './components/Trust'
 import FAQ from './components/FAQ'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import CookieBanner from './components/CookieBanner'
 import BackToTop from './components/BackToTop'
+import WhatsAppFloat from './components/WhatsAppFloat'
+
+// El panel admin se descarga solo cuando entras a /admin
+const Admin = lazy(() => import('./admin/Admin'))
+
+function useTheme() {
+  const [dark, setDark] = useState(false)
+  useEffect(() => {
+    let saved = null
+    try { saved = localStorage.getItem('actualizatech-theme') } catch { /* sin acceso */ }
+    const isDark = saved === 'dark'
+    setDark(isDark)
+    document.documentElement.classList.toggle('dark', isDark)
+  }, [])
+  const toggleDark = () => {
+    const next = !dark
+    setDark(next)
+    document.documentElement.classList.toggle('dark', next)
+    try { localStorage.setItem('actualizatech-theme', next ? 'dark' : 'light') } catch { /* sin acceso */ }
+  }
+  return [dark, toggleDark]
+}
 
 function App() {
-  const [dark, setDark] = useState(false)
+  const [dark, toggleDark] = useTheme()
 
-  useEffect(() => {
-    // Solo activamos modo oscuro si el usuario lo eligió explícitamente antes.
-    // No consultamos la preferencia del sistema operativo: el modo claro es el default.
-    const saved = localStorage.getItem('actualizatech-theme')
-    if (saved === 'dark') {
-      setDark(true)
-      document.documentElement.classList.add('dark')
-    } else {
-      setDark(false)
-      document.documentElement.classList.remove('dark')
-    }
-  }, [])
-
-  const toggleDark = () => {
-    const newDark = !dark
-    setDark(newDark)
-    if (newDark) {
-      document.documentElement.classList.add('dark')
-      localStorage.setItem('actualizatech-theme', 'dark')
-    } else {
-      document.documentElement.classList.remove('dark')
-      localStorage.setItem('actualizatech-theme', 'light')
-    }
+  if (window.location.pathname.startsWith('/admin')) {
+    return (
+      <Suspense fallback={<div className="min-h-screen grid place-items-center text-gray-500">Cargando panel…</div>}>
+        <Admin />
+      </Suspense>
+    )
   }
 
   return (
     <>
+      <a href="#servicios" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] bg-white px-4 py-2 rounded">
+        Saltar al contenido
+      </a>
       <Header dark={dark} toggleDark={toggleDark} />
       <main>
         <Hero />
         <Services />
-        <Comparison />
-        <Features />
-        <CTA />
+        <Projects />
         <HowWeWork />
         <Pricing />
-        <WhyUs />
         <About />
-        <Trust />
         <FAQ />
         <Contact />
       </main>
       <Footer />
       <CookieBanner />
       <BackToTop />
+      <WhatsAppFloat />
     </>
   )
 }

@@ -19,55 +19,55 @@ const steps = [
   {
     number: 1,
     icon: MessageCircle,
-    title: 'Conversamos sobre tu proyecto',
-    subtitle: 'Primer contacto y diagnóstico',
-    detail: 'Una llamada sin compromiso para entender tus necesidades, objetivos y presupuesto. Reviso tu mercado, tu competencia y tu público objetivo para sentar las bases del proyecto.',
-    duration: '1-2 días',
-    badge: 'Descubrimiento'
+    title: 'Conversamos sobre tu negocio',
+    subtitle: 'Videollamada por Meet o WhatsApp',
+    detail: 'Una conversación de 20 a 30 minutos, sin compromiso, para entender qué vendes, a quién y qué necesitas que haga tu sitio.',
+    duration: 'Día 1',
+    badge: 'Diagnóstico'
   },
   {
     number: 2,
     icon: FileText,
-    title: 'Te muestro una propuesta personalizada',
-    subtitle: 'Diseño y planificación',
-    detail: 'Diseño y funcionalidades adaptadas a tu negocio, con plazos y costos claros. En proyectos Pro y Empresariales incluyo un prototipo visual (wireframes o mockup de alta fidelidad) antes de programar; en el Plan Básico te muestro una vista previa simple del diseño antes de comenzar.',
-    duration: '3-5 días',
+    title: 'Te envío una propuesta por escrito',
+    subtitle: 'Alcance, precio y plazos claros',
+    detail: 'Recibes qué incluye, qué no incluye, cuánto cuesta y cuándo estará listo. Si no te convence, no pagas nada.',
+    duration: '24–48 horas',
     badge: 'Propuesta'
   },
   {
     number: 3,
     icon: Handshake,
-    title: 'Acordamos alcance y precio',
-    subtitle: 'Cierre del acuerdo',
-    detail: 'Ajustamos los detalles y firmamos un acuerdo transparente, sin costos ocultos. Definimos cronograma, hitos (en proyectos grandes) y condiciones de pago.',
+    title: 'Acordamos y partimos',
+    subtitle: 'Acuerdo simple y 50% de anticipo',
+    detail: 'Firmamos un contrato simple con el alcance, los plazos y el precio, y pagas el 50% para comenzar. Me envías tu logo, textos y fotos (si no los tienes, te ayudo a armarlos).',
     duration: '1 día',
     badge: 'Acuerdo'
   },
   {
     number: 4,
     icon: Code,
-    title: 'Construyo tu sitio paso a paso',
-    subtitle: 'Desarrollo y seguimiento',
-    detail: 'Desarrollo con código limpio y revisión constante. Puedes ver los avances en tiempo real a través de un entorno de pruebas.',
-    duration: '7-15 días',
+    title: 'Construyo tu sitio',
+    subtitle: 'Avances que puedes ver en línea',
+    detail: 'Te comparto un enlace de prueba para que veas el avance desde tu celular. Una landing toma de 3 a 5 días hábiles; un sitio con panel, de 2 a 3 semanas.',
+    duration: '3–5 días hábiles',
     badge: 'Construcción'
   },
   {
     number: 5,
     icon: RefreshCw,
     title: 'Revisamos y ajustamos juntos',
-    subtitle: 'Pruebas y mejoras',
-    detail: 'Pruebo usabilidad, rendimiento y compatibilidad en distintos dispositivos, y pulimos cada detalle según tus comentarios.',
-    duration: '2-4 días',
+    subtitle: 'Rondas de cambios incluidas',
+    detail: 'Pruebo el sitio en celular y computador, y aplicamos tus comentarios. La landing incluye 1 ronda de cambios y el Sitio Pro, 2.',
+    duration: '1–2 días',
     badge: 'Ajustes'
   },
   {
     number: 6,
     icon: Rocket,
-    title: 'Entrega final y capacitación',
-    subtitle: 'Lanzamiento y acompañamiento',
-    detail: 'Te entrego el sitio, te capacito para administrarlo tú mismo, y te acompaño durante 30 días de arranque para resolver dudas de uso. El mantenimiento técnico continuo (hosting, seguridad, backups, monitoreo) es exclusivo del Plan Pro.',
-    duration: '1-2 días',
+    title: 'Publicamos y te acompaño',
+    subtitle: 'Tu sitio en línea, con tu dominio',
+    detail: 'Publico el sitio con el dominio a tu nombre, te enseño a usarlo y pagas el 50% restante. Durante 30 días resuelvo dudas sin costo; después, pagas solo los cambios que pidas.',
+    duration: '1 día',
     badge: 'Lanzamiento'
   },
 ]
@@ -82,6 +82,11 @@ const HowWeWork = () => {
   // ANIMACIÓN DE ENTRADA AL HACER SCROLL
   // ============================================================
   useEffect(() => {
+    // Si el usuario prefiere menos movimiento, se muestra todo sin animar
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches && sectionRef.current) {
+      sectionRef.current.querySelectorAll('.step-item').forEach((el) => el.classList.add('opacity-100', 'translate-y-0'))
+      return
+    }
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -143,7 +148,7 @@ const HowWeWork = () => {
             </p>
             <div className="mt-3 flex items-center gap-2 text-xs text-amber-600 dark:text-amber-400 font-medium">
               <CheckCircle2 size={14} />
-              <span>Paso completado</span>
+              <span>{step.duration}</span>
               <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
             </div>
           </div>
@@ -157,6 +162,7 @@ const HowWeWork = () => {
   // ============================================================
   return (
     <section 
+      id="proceso"
       ref={sectionRef}
       className="section-padding bg-gradient-to-br from-gray-50 via-white to-gray-50 dark:from-surface-dark dark:via-surface-dark dark:to-surface-dark transition-colors relative overflow-hidden"
     >
@@ -175,12 +181,12 @@ const HowWeWork = () => {
           <div className="flex justify-center mb-2">
             <span className="block w-12 border-t-4" style={{ borderColor: '#D99A35' }}></span>
           </div>
-          <span className="badge-soft">FAQ</span>
+          <span className="badge-soft">Proceso</span>
           <h2 className="h2-section text-[#1A1A1A] dark:text-white mt-2">
-            Cómo trabajamos
+            Cómo trabajo
           </h2>
           <p className="mt-4 text-gray-600 dark:text-gray-300 text-lg font-light max-w-2xl mx-auto">
-            Un proceso transparente y colaborativo para que tu proyecto sea un éxito.
+            Seis pasos claros, todo online. Una landing queda publicada en unos 7 días hábiles desde que tengo tus textos y fotos.
           </p>
         </div>
         </div>

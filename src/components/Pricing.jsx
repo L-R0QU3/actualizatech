@@ -1,170 +1,164 @@
-import React, { useState } from 'react'
-import { Check } from 'lucide-react'
+import React from 'react'
+import { Check, Star, Wrench } from 'lucide-react'
+import SectionTitle from './SectionTitle'
+import { SITE, wa, clp } from '../config'
 
-const plans = {
-  basic: {
-    name: 'Básico',
-    priceOriginal: 190000,
-    price: 130000,
-    description: 'Pago único',
+// ============================================================
+// PRECIOS
+// "launch" = precio de lanzamiento real para los primeros clientes.
+// "regular" = el precio que cobrarás después (debe ser real).
+// ============================================================
+const plans = [
+  {
+    id: 'landing',
+    name: 'Landing',
+    for: 'Para estar en internet ya, con una página clara que venda.',
+    launch: 59990,
+    regular: 99990,
+    unit: 'pago único',
     features: [
-      'Landing page profesional',
-      'Panel de administración a medida',
-      'Dominio registrado a tu nombre',
-      'Hosting incluido (primer año)',
-      'Certificado de seguridad SSL incluido',
-      'Sin mantenimiento continuo ni monitoreo (ver Plan Pro)'
+      '1 página con tus servicios, fotos y ubicación',
+      'Diseño adaptado a celular y computador',
+      'Botón de WhatsApp, formulario y mapa de Google',
+      'WhatsApp Business configurado (bienvenida, respuestas rápidas y catálogo)',
+      'Dominio .cl, hosting y SSL incluidos el primer año',
+      'SEO básico · 1 ronda de cambios · entrega en ~7 días hábiles',
     ],
-    idealFor: 'Ideal para: quienes quieren presencia digital profesional sin pago mensual.'
+    cta: 'Quiero mi landing',
+    msg: 'Hola Luis, quiero la Landing con precio de lanzamiento.',
   },
-  pro: {
-    name: 'Pro',
-    price: 25000,
-    description: 'Mensual o anual',
+  {
+    id: 'pro',
+    name: 'Sitio Pro',
+    for: 'Para negocios que quieren actualizar su sitio sin depender de nadie.',
+    launch: 149990,
+    regular: 249990,
+    unit: 'pago único',
+    featured: true,
     features: [
-      'Todo lo del Plan Básico, sin límite de tiempo',
-      'Hosting incluido, sin costo adicional',
-      'Certificado SSL incluido',
-      'Actualizaciones de seguridad aplicadas de forma automática',
-      'Backups semanales incluidos, sin costo adicional',
-      'Monitoreo de caídas con SLA (te aviso si el sitio falla)',
-      'Soporte prioritario: respuesta en 24-48 horas'
+      'Hasta 5 secciones (inicio, servicios, galería, nosotros, contacto)',
+      'Panel para editar textos, fotos y noticias tú mismo',
+      'Todo lo de la Landing, incluido el dominio el primer año',
+      'Estadísticas de visitas sin cookies de seguimiento',
+      'Capacitación por videollamada para usar el panel',
+      '2 rondas de cambios · entrega en 2 a 3 semanas',
     ],
-    descriptionParagraph: 'Pensado para negocios que ya validaron su presencia digital y quieren dejar de preocuparse de la parte técnica. Si tu sitio falla, lo sabes tú antes que tus clientes — y ya está siendo resuelto.',
-    idealFor: 'Ideal para: negocios que prefieren no preocuparse nunca de temas técnicos.'
+    cta: 'Quiero el Sitio Pro',
+    msg: 'Hola Luis, quiero el Sitio Pro con precio de lanzamiento.',
   },
-  enterprise: {
-    name: 'Empresarial',
-    subtitle: 'Para proyectos que van más allá de un sitio web',
-    priceLabel: 'Cotización personalizada',
-    priceNote: 'Cada proyecto es distinto — conversemos sobre el tuyo.',
+  {
+    id: 'custom',
+    name: 'Personalizado',
+    for: 'Para proyectos que van más allá de un sitio web.',
+    priceLabel: 'Cotización',
     features: [
-      'Sistemas de gestión a medida (inventario, ventas, POS)',
-      'Tiendas online con pasarela de pago integrada',
-      'Levantamiento formal de requerimientos antes de cotizar',
-      'Documento de alcance firmado por ambas partes (sin sorpresas de scope)',
-      'Pago estructurado por hitos del proyecto',
-      'Soporte prioritario dedicado durante todo el desarrollo',
-      'Acompañamiento post-lanzamiento incluido en la propuesta'
+      'Asistente de WhatsApp con IA',
+      'Sistemas de reservas, inventario o ventas',
+      'Tienda online con pagos',
+      'Diagnóstico gratuito por videollamada',
+      'Propuesta escrita en 24 a 48 horas',
+      'Pago por hitos del proyecto',
     ],
-    descriptionParagraph: 'Cada proyecto empresarial comienza con una conversación a fondo sobre tu negocio, no con una plantilla de precios genérica. Construyo exactamente lo que tu operación necesita, ni más ni menos.',
-    footerNote: 'Respuesta a tu solicitud dentro de 24 horas hábiles.',
-    idealFor: 'Ideal para: negocios con procesos complejos o en crecimiento activo.'
-  }
-}
+    cta: 'Cotizar mi proyecto',
+    msg: 'Hola Luis, quiero cotizar un proyecto personalizado.',
+  },
+]
 
-const Pricing = () => {
-  const [annual, setAnnual] = useState(false)
+// Después del primer año: sin mensualidades obligatorias
+const afterYear = [
+  { title: 'Renovación anual', price: 39990, unit: '/ año', desc: 'Desde el segundo año: dominio, hosting, SSL y respaldo. Un solo pago al año.' },
+  { title: 'Cambios por pedido', price: 9990, unit: 'c/u', desc: 'Pides un cambio cuando lo necesites y pagas solo ese cambio.' },
+  { title: 'Soporte mensual', price: null, unit: '', desc: 'Opcional para Sitio Pro: cambios y soporte continuo. Consúltame si lo necesitas.' },
+]
 
-  return (
-    <section id="precios" className="section-padding bg-white dark:bg-surface-dark transition-colors">
-      <div className="container mx-auto max-w-5xl px-4 lg:px-6">
-        <div className="text-center mb-16">
-          <div className="flex justify-center mb-2">
-            <span className="block w-12 border-t-4" style={{ borderColor: '#D99A35' }}></span>
+const Price = ({ plan }) =>
+  plan.priceLabel ? (
+    <div className="mt-6">
+      <p className="text-3xl font-heading font-bold text-[#1A1A1A] dark:text-white">{plan.priceLabel}</p>
+      <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Según lo que necesites</p>
+    </div>
+  ) : (
+    <div className="mt-6">
+      <p className="text-xs font-bold uppercase tracking-wider" style={{ color: '#D99A35' }}>Precio de lanzamiento</p>
+      <p className="text-4xl font-heading font-bold text-[#1A1A1A] dark:text-white mt-1">
+        {clp(plan.launch)} <span className="text-base font-normal text-gray-500 dark:text-gray-400">{plan.unit}</span>
+      </p>
+      <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Precio regular: {clp(plan.regular)}</p>
+    </div>
+  )
+
+const Pricing = () => (
+  <section id="precios" className="section-padding bg-white dark:bg-surface-dark transition-colors">
+    <div className="container mx-auto max-w-6xl px-4 lg:px-6">
+      <SectionTitle
+        badge="Precios"
+        title="Precios claros,"
+        highlight="sin letra chica"
+        subtitle={`Precio de lanzamiento para los primeros ${SITE.launchSpotsLeft} clientes o hasta el ${SITE.launchDeadline}, lo que ocurra primero.`}
+      />
+
+      <div className="grid md:grid-cols-3 gap-6 items-stretch">
+        {plans.map((p) => (
+          <div key={p.id}
+            className={`relative flex flex-col rounded-2xl p-7 border transition ${p.featured
+              ? 'border-2 shadow-2xl bg-white dark:bg-[#1f2f4d] md:-translate-y-3'
+              : 'border-gray-200 dark:border-gray-700 shadow-card bg-white dark:bg-surface-dark'}`}
+            style={p.featured ? { borderColor: '#D99A35' } : {}}>
+            {p.featured && (
+              <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 text-xs font-bold px-3 py-1 rounded-full shadow"
+                style={{ backgroundColor: '#D99A35', color: '#12305C' }}>
+                <Star size={12} /> Más completo
+              </span>
+            )}
+            <h3 className="text-2xl font-heading font-bold text-[#1A1A1A] dark:text-white">{p.name}</h3>
+            <p className="text-gray-600 dark:text-gray-300 font-light mt-1 min-h-[48px]">{p.for}</p>
+            <Price plan={p} />
+            <ul className="mt-6 space-y-2.5 flex-1">
+              {p.features.map((f) => (
+                <li key={f} className="check-list-item text-[15px] text-gray-700 dark:text-gray-300">
+                  <Check size={17} style={{ color: '#1F6F63' }} />
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+            <a href={wa(p.msg)} target="_blank" rel="noopener noreferrer"
+              className={`mt-7 ${p.featured ? 'btn-amber' : 'btn-outline'} w-full`}>
+              {p.cta}
+            </a>
           </div>
-          <span className="badge-soft">Precios</span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-semibold text-[#1A1A1A] dark:text-white mt-2">
-            Planes y precios
-          </h2>
-          <p className="text-gray-600 dark:text-gray-300 mt-2 text-lg font-light">
-            Precios claros, sin sorpresas
-          </p>
-        </div>
+        ))}
+      </div>
 
-        <div className="flex justify-center items-center gap-4 mb-12">
-          <span className={`text-sm font-semibold ${!annual ? 'text-[#1A1A1A] dark:text-white' : 'text-gray-500 dark:text-gray-400'}`}>Mensual</span>
-          <button onClick={() => setAnnual(!annual)} className="w-12 h-6 bg-gray-300 dark:bg-gray-600 rounded-full p-1 transition-colors relative" aria-label="Cambiar facturación">
-            <span className={`block w-4 h-4 bg-white rounded-full transition-transform ${annual ? 'translate-x-6' : 'translate-x-0'}`}></span>
-          </button>
-          <span className={`text-sm font-semibold ${annual ? '' : 'text-gray-500 dark:text-gray-400'}`} style={annual ? { color: '#D99A35' } : {}}>
-            Anual <span className="text-xs font-normal" style={{ color: '#D99A35' }}>(2 meses gratis)</span>
+      {/* Después del primer año: sin mensualidades obligatorias */}
+      <div className="mt-10 rounded-2xl border border-gray-200 dark:border-gray-700 bg-[#F7F8FA] dark:bg-[#0B1220] p-7">
+        <div className="flex items-start gap-4 mb-5">
+          <span className="w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center" style={{ backgroundColor: 'rgba(31,111,99,0.12)' }}>
+            <Wrench size={22} style={{ color: '#1F6F63' }} />
           </span>
+          <div>
+            <h3 className="text-xl font-heading font-bold text-[#1A1A1A] dark:text-white">Sin mensualidades obligatorias</h3>
+            <p className="text-gray-600 dark:text-gray-300 font-light">El primer año va todo incluido. Después, eliges solo lo que necesitas.</p>
+          </div>
         </div>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {/* Básico */}
-          <div className="card-qexal p-8 flex flex-col text-center">
-            <h3 className="text-2xl font-heading font-semibold text-[#1A1A1A] dark:text-white">{plans.basic.name}</h3>
-            <p className="text-gray-500 dark:text-gray-400 text-sm font-light">{plans.basic.description}</p>
-
-            {/* Precio tachado */}
-            <div className="mt-4">
-              <p className="text-sm text-gray-400 line-through">
-                ${plans.basic.priceOriginal.toLocaleString()}
+        <div className="grid md:grid-cols-3 gap-4">
+          {afterYear.map((o) => (
+            <div key={o.title} className="rounded-xl bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 p-5">
+              <p className="font-semibold text-[#1A1A1A] dark:text-white">{o.title}</p>
+              <p className="text-2xl font-heading font-bold mt-1" style={{ color: '#1F6F63' }}>
+                {o.price ? clp(o.price) : 'A convenir'} <span className="text-sm font-normal text-gray-500">{o.unit}</span>
               </p>
-              <p className="text-[10px] text-gray-400 italic mb-1">valor referencial de mercado</p>
-              <p className="text-4xl font-extrabold text-[#1A1A1A] dark:text-white">
-                ${plans.basic.price.toLocaleString()}
-              </p>
-              <span className="inline-block mt-1 text-xs font-bold uppercase tracking-wider" style={{ color: '#D99A35' }}>
-                Precio de lanzamiento
-              </span>
+              <p className="text-sm text-gray-600 dark:text-gray-300 font-light mt-2">{o.desc}</p>
             </div>
-
-            <ul className="mt-6 space-y-3 text-left flex-1">
-              {plans.basic.features.map((f, i) => (
-                <li key={i} className="flex items-center gap-3 text-sm text-[#1A1A1A] dark:text-white font-light">
-                  <Check size={18} style={{ color: '#D99A35' }} className="flex-shrink-0" />
-                  {f}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-xs text-gray-500 dark:text-gray-400 font-light italic">{plans.basic.idealFor}</p>
-            <button className="mt-6 w-full btn-outline text-center">Contratar</button>
-          </div>
-
-          {/* Pro */}
-          <div className="card-qexal p-8 flex flex-col text-center border-2 scale-105 relative" style={{ borderColor: '#D99A35' }}>
-            <span className="absolute -top-4 left-1/2 -translate-x-1/2 px-5 py-1 rounded-full text-sm font-bold shadow-amber" style={{ backgroundColor: '#D99A35', color: '#12305C' }}>
-              ⭐ Recomendado
-            </span>
-            <h3 className="text-2xl font-heading font-semibold text-[#1A1A1A] dark:text-white">{plans.pro.name}</h3>
-            <p className="text-gray-500 dark:text-gray-400 text-sm font-light">{plans.pro.description}</p>
-            <p className="text-4xl font-extrabold mt-4 text-[#1A1A1A] dark:text-white">
-              {annual ? '$250.000' : '$25.000'}
-              <span className="text-base font-normal text-gray-500 dark:text-gray-400">
-                {annual ? ' / año' : ' / mes'}
-              </span>
-            </p>
-            <ul className="mt-6 space-y-3 text-left flex-1">
-              {plans.pro.features.map((f, i) => (
-                <li key={i} className="flex items-center gap-3 text-sm text-[#1A1A1A] dark:text-white font-light">
-                  <Check size={18} style={{ color: '#D99A35' }} className="flex-shrink-0" />
-                  {f}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-sm text-gray-600 dark:text-gray-300 font-light leading-relaxed">{plans.pro.descriptionParagraph}</p>
-            <p className="mt-2 text-xs text-gray-500 dark:text-gray-400 font-light italic">{plans.pro.idealFor}</p>
-            <button className="mt-6 w-full btn-amber">Empezar</button>
-          </div>
-
-          {/* Empresarial */}
-          <div className="card-qexal p-8 flex flex-col text-center">
-            <h3 className="text-2xl font-heading font-semibold text-[#1A1A1A] dark:text-white">{plans.enterprise.name}</h3>
-            <p className="text-gray-500 dark:text-gray-400 text-sm font-light">{plans.enterprise.subtitle}</p>
-            <p className="text-2xl font-bold mt-4 text-[#1A1A1A] dark:text-white">
-              {plans.enterprise.priceLabel}
-            </p>
-            <p className="text-xs text-gray-400 dark:text-gray-500 font-light mt-1">{plans.enterprise.priceNote}</p>
-            <ul className="mt-6 space-y-3 text-left flex-1">
-              {plans.enterprise.features.map((f, i) => (
-                <li key={i} className="flex items-center gap-3 text-sm text-[#1A1A1A] dark:text-white font-light">
-                  <Check size={18} style={{ color: '#D99A35' }} className="flex-shrink-0" />
-                  {f}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-sm text-gray-600 dark:text-gray-300 font-light leading-relaxed">{plans.enterprise.descriptionParagraph}</p>
-            <p className="mt-2 text-xs text-gray-500 dark:text-gray-400 font-light italic">{plans.enterprise.idealFor}</p>
-            <button className="mt-6 w-full btn-outline text-center">Cotizar</button>
-            <p className="mt-2 text-xs text-gray-400 dark:text-gray-500 font-light">{plans.enterprise.footerNote}</p>
-          </div>
+          ))}
         </div>
       </div>
-    </section>
-  )
-}
+
+      <p className="mt-6 text-center text-sm text-gray-500 dark:text-gray-400 font-light max-w-3xl mx-auto">
+        Valores en pesos chilenos. Emito boleta de honorarios. El dominio se inscribe en NIC Chile con tu nombre y tu RUT como
+        titular: es tuyo desde el primer día. Forma de pago: 50% al comenzar y 50% al publicar.
+      </p>
+    </div>
+  </section>
+)
 
 export default Pricing

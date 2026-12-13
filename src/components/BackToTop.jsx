@@ -21,7 +21,7 @@ const BackToTop = () => {
       onClick={scrollToTop}
       aria-label="Volver arriba"
       className={`
-        fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full
+        fixed bottom-24 right-6 z-40 w-12 h-12 rounded-full
         flex items-center justify-center
         transition-all duration-300
         hover:scale-110

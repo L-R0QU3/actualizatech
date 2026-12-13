@@ -1,1 +1,12 @@
 node_modules
+dist
+.env
+.env.local
+.env.*.local
+sitio-clonado
+_claude_src.tgz
+_to_delete
+*.log
+.DS_Store
+node_modules
+node_modules
