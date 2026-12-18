@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Phone, Mail, Send, CheckCircle2, AlertCircle } from 'lucide-react'
 import SectionTitle from './SectionTitle'
 import { SITE, wa } from '../config'
-import { supabaseConfigured, loadSupabase } from '../lib/supabase'
+import { api } from '../lib/api'
 import { useLang } from '../i18n'
 
 const inputCls =
@@ -25,28 +25,23 @@ const Contact = () => {
     if (form.website) return // campo trampa contra bots
     setStatus('sending')
 
-    // Sin Supabase configurado: el mensaje sigue por WhatsApp para no perder el contacto
-    if (!supabaseConfigured) {
-      window.open(wa(C.waMsg(form)), '_blank', 'noopener')
+    try {
+      await api('consultas', {
+        metodo: 'POST',
+        datos: {
+          nombre: form.name,
+          negocio: form.business,
+          necesidad: form.need,
+          contacto: form.contact,
+          mensaje: form.message,
+          website: form.website,
+        },
+      })
       setStatus('ok')
       setForm(empty)
-      return
-    }
-
-    const supabase = await loadSupabase()
-    const { error } = await supabase.from('leads').insert({
-      nombre: form.name,
-      negocio: form.business || null,
-      necesidad: form.need,
-      contacto: form.contact,
-      mensaje: form.message || null,
-      origen: 'formulario web',
-    })
-    if (error) {
+    } catch {
+      // Si falla, el aviso de error ofrece WhatsApp para no perder el contacto
       setStatus('error')
-    } else {
-      setStatus('ok')
-      setForm(empty)
     }
   }
 

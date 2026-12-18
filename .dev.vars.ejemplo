@@ -1,0 +1,4 @@
+# Copia este archivo como .dev.vars para probar el panel en local. NUNCA lo subas a GitHub.
+ADMIN_EMAIL=tu-correo@ejemplo.cl
+ADMIN_PASSWORD=cambia-esta-clave-local
+SESSION_SECRET=reemplaza-por-una-cadena-larga-y-aleatoria

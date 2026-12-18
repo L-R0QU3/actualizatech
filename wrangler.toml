@@ -1,0 +1,10 @@
+# Cloudflare Pages: sitio (dist/) + API (functions/) + base de datos D1.
+name = "actualizatech"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "actualizatech"
+# Pega aquí el id que entrega: npx wrangler d1 create actualizatech
+database_id = "fba98efe-b030-4054-b9eb-aa1c9eb5ed5a"

@@ -1,99 +1,73 @@
 import React, { useEffect, useMemo, useState, useCallback } from 'react'
 import {
-  LayoutDashboard, Inbox, Users, Globe, LogOut, Plus, RefreshCw, Trash2,
+  LayoutDashboard, Inbox, Users, Globe, LogOut, CalendarDays, BellRing, Plus, RefreshCw, Trash2,
   CheckCircle2, XCircle, AlertTriangle, CalendarClock, ExternalLink, UserPlus,
 } from 'lucide-react'
-import { supabase } from '../lib/supabaseClient'
+import { api, SinSesion } from '../lib/api'
 import { TEMPLATES, toWaNumber, fill, waLink } from './templates'
 import { clp } from '../config'
+import { ESTADOS, today, daysUntil, fmtDate, input, btn, card } from './ui'
+import { Seguimientos, Agenda } from './Agenda'
 
 // ============================================================
 // UTILIDADES
 // ============================================================
-const ESTADOS = [
-  ['nuevo', 'Nuevo', 'bg-yellow-100 text-yellow-800'],
-  ['contactado', 'Contactado', 'bg-sky-100 text-sky-800'],
-  ['reunion', 'Reunión', 'bg-indigo-100 text-indigo-800'],
-  ['propuesta', 'Propuesta', 'bg-violet-100 text-violet-800'],
-  ['ganado', 'Ganado', 'bg-emerald-100 text-emerald-800'],
-  ['perdido', 'Perdido', 'bg-gray-200 text-gray-600'],
-]
-const ORIGENES = ['Google Maps', 'Instagram', 'Referido', 'Visita presencial', 'Workana / Upwork', 'Otro']
-const today = () => new Date().toISOString().slice(0, 10)
-const daysUntil = (d) => (d ? Math.ceil((new Date(d) - new Date(today())) / 86400000) : null)
-// Las fechas sin hora (2026-12-30) se leen a mediodía para que la zona horaria no reste un día
-const fmtDate = (d) => (d ? new Date(d.length === 10 ? `${d}T12:00:00` : d).toLocaleDateString('es-CL', { day: '2-digit', month: 'short' }) : '—')
+const ORIGENES = ['Google Maps', 'Instagram', 'Facebook', 'TikTok', 'Referido', 'Visita presencial', 'Workana / Upwork', 'Otro']
 
-const input = 'w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-600'
-const btn = 'inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold transition disabled:opacity-50'
-const card = 'rounded-xl border border-gray-200 bg-white shadow-sm'
+// Si la sesión vence en medio del trabajo, el panel vuelve al login
+const SesionCtx = React.createContext(() => {})
 
-// Hook genérico para leer y escribir una tabla
-function useTable(table, order = 'created_at') {
+// Hook genérico para leer y escribir una tabla de D1 a través de /api/admin/datos
+function useTable(table) {
+  const salir = React.useContext(SesionCtx)
   const [rows, setRows] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
+  const call = useCallback(async (ruta, opts) => {
+    try { return await api(ruta, opts) }
+    catch (e) { if (e instanceof SinSesion) salir(); throw e }
+  }, [salir])
+
   const reload = useCallback(async () => {
     setLoading(true)
-    const { data, error } = await supabase.from(table).select('*').order(order, { ascending: false })
-    setError(error?.message || null)
-    setRows(data || [])
+    try { setRows(await call(`admin/datos/${table}`)); setError(null) }
+    catch (e) { if (!(e instanceof SinSesion)) setError(e.message) }
     setLoading(false)
-  }, [table, order])
+  }, [table, call])
 
   useEffect(() => { reload() }, [reload])
 
   const insert = async (values) => {
-    const { data, error } = await supabase.from(table).insert(values).select().single()
-    if (error) { alert(`No se pudo guardar: ${error.message}`); return null }
-    setRows((r) => [data, ...r])
-    return data
+    try {
+      const data = await call(`admin/datos/${table}`, { metodo: 'POST', datos: values })
+      setRows((r) => [data, ...r])
+      return data
+    } catch (e) { if (!(e instanceof SinSesion)) alert(`No se pudo guardar: ${e.message}`); return null }
   }
   const update = async (id, values) => {
     setRows((r) => r.map((x) => (x.id === id ? { ...x, ...values } : x)))
-    const { error } = await supabase.from(table).update(values).eq('id', id)
-    if (error) { alert(`No se pudo actualizar: ${error.message}`); reload() }
+    try { await call(`admin/datos/${table}/${id}`, { metodo: 'PUT', datos: values }) }
+    catch (e) { if (!(e instanceof SinSesion)) { alert(`No se pudo actualizar: ${e.message}`); reload() } }
   }
   const remove = async (id) => {
     if (!window.confirm('¿Eliminar este registro? No se puede deshacer.')) return
-    const { error } = await supabase.from(table).delete().eq('id', id)
-    if (error) alert(`No se pudo eliminar: ${error.message}`)
-    else setRows((r) => r.filter((x) => x.id !== id))
+    try { await call(`admin/datos/${table}/${id}`, { metodo: 'DELETE' }); setRows((r) => r.filter((x) => x.id !== id)) }
+    catch (e) { if (!(e instanceof SinSesion)) alert(`No se pudo eliminar: ${e.message}`) }
   }
   return { rows, loading, error, reload, insert, update, remove }
 }
 
-// Comprueba si una URL responde (desde el navegador; para monitoreo 24/7 usa UptimeRobot)
+// Revisa desde Cloudflare si una URL responde y con qué código (para alertas 24/7 usa UptimeRobot)
 async function checkUrl(url) {
-  const ctrl = new AbortController()
-  const t = setTimeout(() => ctrl.abort(), 10000)
-  try {
-    await fetch(url, { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal })
-    return 'en línea'
-  } catch {
-    return 'sin respuesta'
-  } finally {
-    clearTimeout(t)
-  }
+  try { return (await api('admin/revisar', { metodo: 'POST', datos: { url } })).estado }
+  catch { return 'sin respuesta' }
 }
 
 // ============================================================
 // PANTALLAS DE ACCESO
 // ============================================================
-const SetupNotice = () => (
-  <div className="min-h-screen grid place-items-center bg-gray-50 p-6">
-    <div className={`${card} max-w-lg p-8`}>
-      <h1 className="!text-2xl font-bold text-gray-900">Panel Actualizatech</h1>
-      <p className="mt-3 text-gray-600">Falta conectar Supabase. Crea el archivo <code className="bg-gray-100 px-1 rounded">.env.local</code> con:</p>
-      <pre className="mt-3 rounded-lg bg-gray-900 p-4 text-sm text-gray-100 overflow-x-auto">{`VITE_SUPABASE_URL=https://xxxx.supabase.co
-VITE_SUPABASE_ANON_KEY=tu-clave-anon`}</pre>
-      <p className="mt-3 text-sm text-gray-500">En Vercel, agrega las mismas dos variables en Settings → Environment Variables y vuelve a desplegar.</p>
-    </div>
-  </div>
-)
-
-const Login = () => {
+const Login = ({ onLogin }) => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [err, setErr] = useState('')
@@ -101,8 +75,10 @@ const Login = () => {
   const submit = async (e) => {
     e.preventDefault()
     setBusy(true); setErr('')
-    const { error } = await supabase.auth.signInWithPassword({ email, password })
-    if (error) setErr('Correo o contraseña incorrectos.')
+    try {
+      const { email: correo } = await api('admin/login', { metodo: 'POST', datos: { email, clave: password } })
+      onLogin(correo)
+    } catch (e2) { setErr(e2.message) }
     setBusy(false)
   }
   return (
@@ -112,7 +88,7 @@ const Login = () => {
         <p className="text-sm text-gray-500 -mt-2">Panel de administración</p>
         <input className={input} type="email" placeholder="Correo" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required />
         <input className={input} type="password" placeholder="Contraseña" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-        {err && <p className="text-sm text-red-600">{err}</p>}
+        {err && <p className="text-sm text-red-600" role="alert">{err}</p>}
         <button disabled={busy} className={`${btn} w-full bg-[#0E7C74] text-white hover:bg-[#0B6A63]`}>{busy ? 'Entrando…' : 'Entrar'}</button>
         <a href="/" className="block text-center text-xs text-gray-400 hover:text-gray-600">Volver al sitio</a>
       </form>
@@ -158,9 +134,10 @@ const WhatsAppMenu = ({ row, phone }) => {
 // ============================================================
 // RESUMEN
 // ============================================================
-const Overview = ({ leads, clientes, sitios, go }) => {
+const Overview = ({ leads, clientes, sitios, tareas, go }) => {
   const pendientes = leads.rows.filter((l) => !['ganado', 'perdido'].includes(l.estado))
   const hoy = pendientes.filter((l) => l.estado === 'nuevo' || (l.proximo_contacto && l.proximo_contacto <= today()))
+  const tareasHoy = tareas.rows.filter((t) => t.estado !== 'hecho' && t.fecha <= today()).sort((a, b) => (a.fecha + (a.hora || '')).localeCompare(b.fecha + (b.hora || '')))
   const mrr = clientes.rows.reduce((s, c) => s + (c.mantencion_mensual || 0), 0)
   const mesActual = today().slice(0, 7)
   const vendidoMes = clientes.rows.filter((c) => (c.fecha_inicio || '').startsWith(mesActual)).reduce((s, c) => s + (c.monto_proyecto || 0), 0)
@@ -172,7 +149,7 @@ const Overview = ({ leads, clientes, sitios, go }) => {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <Stat label="Por atender hoy" value={hoy.length} hint="Nuevos y seguimientos vencidos" tone={hoy.length ? 'text-yellow-600' : 'text-gray-900'} />
+        <Stat label="Por atender hoy" value={hoy.length + tareasHoy.length} hint="Prospectos, seguimientos y tareas de hoy o vencidas" tone={hoy.length + tareasHoy.length ? 'text-yellow-600' : 'text-gray-900'} />
         <Stat label="Vendido este mes" value={clp(vendidoMes)} hint="Proyectos con inicio este mes" />
         <Stat label="Ingreso mensual fijo" value={clp(mrr)} hint="Suma de soportes mensuales" tone="text-emerald-700" />
         <Stat label="Conversión" value={`${conversion}%`} hint={`${ganados} ganados de ${leads.rows.length} prospectos`} />
@@ -185,7 +162,16 @@ const Overview = ({ leads, clientes, sitios, go }) => {
             <button className="text-sm font-semibold text-teal-700" onClick={() => go('leads')}>Ver prospectos</button>
           </div>
           <ul className="mt-4 divide-y divide-gray-100">
-            {hoy.length === 0 && <li className="py-3 text-sm text-gray-500">Nada pendiente. Buen momento para prospectar 10 negocios nuevos.</li>}
+            {hoy.length + tareasHoy.length === 0 && <li className="py-3 text-sm text-gray-500">Nada pendiente. Buen momento para prospectar 10 negocios nuevos.</li>}
+            {tareasHoy.slice(0, 5).map((t) => (
+              <li key={t.id} className="py-3 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="font-medium text-gray-900 truncate">{t.titulo}</p>
+                  <p className="text-xs text-gray-500">Tarea · {t.fecha < today() ? `venció el ${fmtDate(t.fecha)}` : 'hoy'}{t.hora ? ` · ${t.hora}` : ''}</p>
+                </div>
+                <button className="text-xs font-semibold text-teal-700" onClick={() => go('agenda')}>Ver</button>
+              </li>
+            ))}
             {hoy.slice(0, 8).map((l) => (
               <li key={l.id} className="py-3 flex items-center justify-between gap-3">
                 <div className="min-w-0">
@@ -366,7 +352,7 @@ const Clients = ({ clientes }) => {
 // SITIOS
 // ============================================================
 const Sites = ({ sitios, clientes }) => {
-  const blank = { nombre: '', url: 'https://', cliente_id: '', hosting: 'Vercel', repositorio: '', dominio_vence: '' }
+  const blank = { nombre: '', url: 'https://', cliente_id: '', hosting: 'Cloudflare Pages', repositorio: '', dominio_vence: '' }
   const [f, setF] = useState(blank)
   const [checking, setChecking] = useState(false)
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
@@ -390,13 +376,13 @@ const Sites = ({ sitios, clientes }) => {
         <div><label className="text-xs font-semibold text-gray-600">Cliente</label>
           <select className={input} value={f.cliente_id} onChange={set('cliente_id')}><option value="">Propio / sin cliente</option>{clientes.rows.map((c) => <option key={c.id} value={c.id}>{c.nombre}</option>)}</select></div>
         <div><label className="text-xs font-semibold text-gray-600">Hosting</label>
-          <select className={input} value={f.hosting} onChange={set('hosting')}>{['Vercel', 'Cloudflare Pages', 'Netlify', 'Render', 'Otro'].map((h) => <option key={h}>{h}</option>)}</select></div>
+          <select className={input} value={f.hosting} onChange={set('hosting')}>{['Cloudflare Pages', 'Cloudflare Workers', 'VPS (Coolify)', 'Vercel', 'Otro'].map((h) => <option key={h}>{h}</option>)}</select></div>
         <div><label className="text-xs font-semibold text-gray-600">Vencimiento del dominio</label><input className={input} type="date" value={f.dominio_vence} onChange={set('dominio_vence')} /></div>
         <button className={`${btn} bg-[#0E7C74] text-white hover:bg-[#0B6A63]`}><Plus size={16} /> Agregar sitio</button>
       </form>
 
       <div className="flex items-center justify-between">
-        <p className="text-sm text-gray-500">La revisión se hace desde tu navegador. Para alertas automáticas 24/7, conecta los sitios a UptimeRobot (gratis).</p>
+        <p className="text-sm text-gray-500">La revisión se hace desde Cloudflare y muestra el código de respuesta. Para alertas automáticas 24/7, conecta los sitios a UptimeRobot (gratis).</p>
         <button onClick={checkAll} disabled={checking || !sitios.rows.length} className={`${btn} bg-[#0C2740] text-white`}>
           <RefreshCw size={15} className={checking ? 'animate-spin' : ''} /> {checking ? 'Revisando…' : 'Revisar todos'}
         </button>
@@ -440,17 +426,22 @@ const Sites = ({ sitios, clientes }) => {
 const TABS = [
   ['resumen', 'Resumen', LayoutDashboard],
   ['leads', 'Prospectos', Inbox],
+  ['seguimientos', 'Seguimientos', BellRing],
+  ['agenda', 'Calendario y tareas', CalendarDays],
   ['clientes', 'Clientes', Users],
   ['sitios', 'Sitios', Globe],
 ]
 
-const Dashboard = ({ session }) => {
+const Dashboard = ({ email, onLogout }) => {
   const [tab, setTab] = useState('resumen')
   const leads = useTable('leads')
   const clientes = useTable('clientes')
   const sitios = useTable('sitios')
+  const tareas = useTable('tareas')
+  const vencidos = leads.rows.filter((l) => !['ganado', 'perdido'].includes(l.estado) && l.proximo_contacto && l.proximo_contacto <= today()).length
+  const tareasHoy = tareas.rows.filter((t) => t.estado !== 'hecho' && t.fecha <= today()).length
   const nuevos = leads.rows.filter((l) => l.estado === 'nuevo').length
-  const error = leads.error || clientes.error || sitios.error
+  const error = leads.error || clientes.error || sitios.error || tareas.error
 
   useEffect(() => {
     document.title = 'Panel · Actualizatech'
@@ -463,8 +454,8 @@ const Dashboard = ({ session }) => {
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
           <p className="text-xl font-black">Actualiza<span className="text-[#F0A81E]">tech</span> <span className="text-sm font-normal text-white/60">· panel</span></p>
           <div className="flex items-center gap-4 text-sm">
-            <span className="hidden sm:inline text-white/70">{session.user.email}</span>
-            <button onClick={() => supabase.auth.signOut()} className="inline-flex items-center gap-1.5 text-white/80 hover:text-white"><LogOut size={16} /> Salir</button>
+            <span className="hidden sm:inline text-white/70">{email}</span>
+            <button onClick={onLogout} className="inline-flex items-center gap-1.5 text-white/80 hover:text-white"><LogOut size={16} /> Salir</button>
           </div>
         </div>
         <nav className="max-w-6xl mx-auto px-4 flex gap-1 overflow-x-auto">
@@ -473,6 +464,8 @@ const Dashboard = ({ session }) => {
               className={`inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 whitespace-nowrap ${tab === k ? 'border-[#F0A81E] text-white' : 'border-transparent text-white/60 hover:text-white'}`}>
               <Icon size={16} /> {label}
               {k === 'leads' && nuevos > 0 && <span className="rounded-full bg-[#F0A81E] text-[#0C2740] text-xs px-1.5">{nuevos}</span>}
+              {k === 'seguimientos' && vencidos > 0 && <span className="rounded-full bg-red-500 text-white text-xs px-1.5">{vencidos}</span>}
+              {k === 'agenda' && tareasHoy > 0 && <span className="rounded-full bg-[#F0A81E] text-[#0C2740] text-xs px-1.5">{tareasHoy}</span>}
             </button>
           ))}
         </nav>
@@ -480,15 +473,17 @@ const Dashboard = ({ session }) => {
       <main className="max-w-6xl mx-auto px-4 py-6">
         {error && (
           <div className="mb-5 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-            No se pudieron leer los datos ({error}). Revisa que ejecutaste <code>supabase/schema.sql</code> y que tu correo está en la tabla <code>admins</code>.
+            No se pudieron leer los datos ({error}). Revisa que ejecutaste <code>pnpm db:remoto</code> (o <code>pnpm db:local</code>) y que la base D1 está enlazada en <code>wrangler.toml</code>.
           </div>
         )}
-        {tab === 'resumen' && <Overview leads={leads} clientes={clientes} sitios={sitios} go={setTab} />}
+        {tab === 'resumen' && <Overview leads={leads} clientes={clientes} sitios={sitios} tareas={tareas} go={setTab} />}
         {tab === 'leads' && <Leads leads={leads} clientes={clientes} />}
+        {tab === 'seguimientos' && <Seguimientos leads={leads} tareas={tareas} />}
+        {tab === 'agenda' && <Agenda tareas={tareas} leads={leads} clientes={clientes} sitios={sitios} />}
         {tab === 'clientes' && <Clients clientes={clientes} />}
         {tab === 'sitios' && <Sites sitios={sitios} clientes={clientes} />}
         <div className="mt-8 flex justify-end">
-          <button onClick={() => { leads.reload(); clientes.reload(); sitios.reload() }} className={`${btn} text-gray-500 hover:text-gray-900`}><RefreshCw size={14} /> Actualizar datos</button>
+          <button onClick={() => { leads.reload(); clientes.reload(); sitios.reload(); tareas.reload() }} className={`${btn} text-gray-500 hover:text-gray-900`}><RefreshCw size={14} /> Actualizar datos</button>
         </div>
       </main>
     </div>
@@ -496,17 +491,23 @@ const Dashboard = ({ session }) => {
 }
 
 export default function Admin() {
-  const [session, setSession] = useState(undefined)
+  const [email, setEmail] = useState(undefined) // undefined = revisando · null = sin sesión
 
   useEffect(() => {
-    if (!supabase) return
-    supabase.auth.getSession().then(({ data }) => setSession(data.session))
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s))
-    return () => sub.subscription.unsubscribe()
+    api('admin/sesion').then((r) => setEmail(r.email)).catch(() => setEmail(null))
   }, [])
 
-  if (!supabase) return <SetupNotice />
-  if (session === undefined) return <div className="min-h-screen grid place-items-center text-gray-500">Cargando…</div>
-  if (!session) return <Login />
-  return <Dashboard session={session} />
+  const salir = useCallback(() => setEmail(null), [])
+  const logout = async () => {
+    await api('admin/sesion', { metodo: 'DELETE' }).catch(() => {})
+    setEmail(null)
+  }
+
+  if (email === undefined) return <div className="min-h-screen grid place-items-center text-gray-500">Cargando…</div>
+  if (!email) return <Login onLogin={setEmail} />
+  return (
+    <SesionCtx.Provider value={salir}>
+      <Dashboard email={email} onLogout={logout} />
+    </SesionCtx.Provider>
+  )
 }

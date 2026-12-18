@@ -10,3 +10,6 @@ _to_delete
 .DS_Store
 node_modules
 node_modules
+.dev.vars
+.wrangler
+respaldo-*.sql

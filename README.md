@@ -2,27 +2,50 @@
 
 Sitio web de Actualizatech (soluciones digitales para pymes de Chile) con panel de administración propio en `/admin`.
 
-**Stack:** React 18 · Vite 5 · Tailwind CSS 3 · Supabase (formulario y panel) · Vercel (hosting)
+**Stack:** React 18 · Vite 5 · Tailwind CSS 3 · Cloudflare Pages (sitio) + Pages Functions (API) + D1 (base de datos)
+
+Todo vive en una sola cuenta de Cloudflare: sin pausas por inactividad y sin costo mientras se esté en el plan gratis.
 
 ## Ejecutar en local
 
 ```bash
 pnpm install
-cp .env.example .env.local   # y completa los datos de Supabase
-pnpm dev                     # http://localhost:5173  ·  panel: http://localhost:5173/admin
+cp .dev.vars.ejemplo .dev.vars   # correo y contraseña del panel para pruebas
+pnpm db:local                    # crea las tablas en la base D1 local
+pnpm local                       # http://localhost:8788  ·  panel: http://localhost:8788/admin
 ```
 
-Sin `.env.local` el sitio funciona igual: el formulario de contacto abre WhatsApp y `/admin` muestra cómo conectarlo.
+`pnpm dev` (puerto 5173) sirve solo el diseño, sin API: el formulario mostrará el aviso de error y el panel no podrá entrar. Para probar todo, usa `pnpm local`.
 
-## Conectar Supabase (una sola vez)
+## Publicar en Cloudflare (una sola vez)
 
-1. Crea un proyecto gratis en supabase.com (región São Paulo, la más cercana a Chile).
-2. **SQL Editor → New query**: pega `supabase/schema.sql` y presiona **Run**. Crea las tablas `leads`, `clientes`, `sitios` y `admins` con seguridad RLS.
-3. **Authentication → Users → Add user**: crea tu usuario con `luis.roquetic@gmail.com` y una contraseña segura.
-4. **Authentication → Sign In / Providers → Email**: desactiva *Allow new users to sign up*, para que nadie más pueda registrarse.
-5. **Project Settings → API**: copia *Project URL* y la clave *anon public* en `.env.local` y en Vercel (**Settings → Environment Variables**) como `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`. Vuelve a desplegar.
+```bash
+npx wrangler login
+npx wrangler d1 create actualizatech          # copia el database_id en wrangler.toml
+pnpm db:remoto                                # crea las tablas en la base real
+npx wrangler pages project create actualizatech --production-branch main
+npx wrangler pages secret put ADMIN_EMAIL --project-name actualizatech
+npx wrangler pages secret put ADMIN_PASSWORD --project-name actualizatech
+npx wrangler pages secret put SESSION_SECRET --project-name actualizatech
+pnpm publicar
+```
 
-> La clave `anon` es pública por diseño. Lo que protege tus datos son las políticas RLS: los visitantes solo pueden **crear** una consulta, y solo el correo de la tabla `admins` puede leer o modificar.
+- `SESSION_SECRET`: una cadena larga y aleatoria, por ejemplo `node -e "console.log(crypto.randomUUID()+crypto.randomUUID())"`.
+- El sitio queda en `https://actualizatech.pages.dev`. Si Cloudflare asigna otro subdominio, cámbialo en `index.html`, `public/robots.txt` y `public/sitemap.xml`.
+- Para el dominio propio: Cloudflare → Workers & Pages → actualizatech → **Custom domains**.
+
+Después, cada cambio se publica con `pnpm publicar`. Si prefieres que cada `git push` publique solo, conecta el repositorio en Cloudflare → Workers & Pages → actualizatech → Settings → Builds (comando `pnpm build`, carpeta `dist`).
+
+## Respaldo
+
+`pnpm respaldo` descarga toda la base de datos en `respaldo-actualizatech.sql` (no se sube a GitHub).
+
+## Seguridad
+
+- El formulario público solo puede **crear** consultas (máximo 5 por hora por conexión, con campo trampa contra bots).
+- El panel exige correo y contraseña guardados como *secrets* de Cloudflare; 5 intentos fallidos bloquean esa IP por 15 minutos.
+- Sesión en cookie `HttpOnly`, `Secure`, `SameSite=Strict`, firmada y de 12 horas; toda escritura exige la cabecera `x-panel` y el mismo origen.
+- Cada campo se valida en el servidor (`servidor/tablas.js`) y la base tiene restricciones `CHECK`.
 
 ## Dónde cambiar cosas
 
@@ -35,6 +58,7 @@ Sin `.env.local` el sitio funciona igual: el formulario de contacto abre WhatsAp
 | Preguntas frecuentes | `src/components/FAQ.jsx` |
 | Pasos del proceso | `src/components/HowWeWork.jsx` |
 | Plantillas de WhatsApp del panel | `src/admin/templates.js` |
+| Campos y validaciones de la base | `db/schema.sql` y `servidor/tablas.js` |
 
 ## Estructura
 
@@ -45,11 +69,12 @@ src/
   components/            secciones del sitio
   admin/Admin.jsx        panel: resumen, prospectos, clientes, sitios
   admin/templates.js     mensajes de WhatsApp
-  lib/                   conexión a Supabase (se carga solo cuando hace falta)
-supabase/schema.sql      base de datos y seguridad
-vercel.json              rutas de /admin y cabeceras de seguridad
+  lib/api.js             llamadas a la API propia
+functions/api/           API en Cloudflare Pages Functions
+  consultas.js           formulario de contacto (público)
+  admin/                 login, sesión, datos y revisión de sitios (protegido)
+servidor/                validaciones y utilidades de la API
+db/schema.sql            tablas de D1
+wrangler.toml            proyecto de Cloudflare y enlace a la base D1
+public/_headers          cabeceras de seguridad
 ```
-
-## Desplegar
-
-Cada `git push` a `main` despliega solo en Vercel. Antes de subir, revisa con `pnpm build` que no haya errores.

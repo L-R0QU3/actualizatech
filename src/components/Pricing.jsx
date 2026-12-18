@@ -1,5 +1,5 @@
 import React from 'react'
-import { Check, Star, Wrench } from 'lucide-react'
+import { Check, Minus, Star, Wrench } from 'lucide-react'
 import SectionTitle from './SectionTitle'
 import { SITE, wa } from '../config'
 import { useLang, money, deadline } from '../i18n'
@@ -70,6 +70,45 @@ const Pricing = () => {
               </div>
             )
           })}
+        </div>
+
+        {/* Comparador de planes */}
+        <div className="mt-12">
+          <h3 className="text-xl font-heading font-bold text-ink dark:text-white mb-4">{T.compare.title}</h3>
+          <div className="overflow-x-auto rounded-2xl border border-gray-200 dark:border-[#1E3A55]">
+            <table className="w-full min-w-[640px] text-left text-[15px]">
+              <thead className="bg-gray-50 dark:bg-[#08141F]">
+                <tr>
+                  <th scope="col" className="px-5 py-3 font-semibold text-gray-600 dark:text-gray-300">{T.compare.feature}</th>
+                  {T.plans.map((p, i) => (
+                    <th key={p.name} scope="col" className={`px-5 py-3 font-heading font-bold text-ink dark:text-white ${PRICES[i].featured ? 'bg-amber-50 dark:bg-amber/10' : ''}`}>{p.name}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100 dark:divide-[#1E3A55]">
+                <tr>
+                  <th scope="row" className="px-5 py-3 font-medium text-gray-700 dark:text-gray-300">{T.launch}</th>
+                  {PRICES.map((pr, i) => (
+                    <td key={i} className={`px-5 py-3 font-semibold text-ink dark:text-white ${pr.featured ? 'bg-amber-50/60 dark:bg-amber/5' : ''}`}>
+                      {pr.quote ? T.quote : <>{money(pr.launch, lang)} <span className="block text-xs font-normal text-gray-500 dark:text-gray-400">{T.regular}: {money(pr.regular, lang)}</span></>}
+                    </td>
+                  ))}
+                </tr>
+                {T.compare.rows.map(([label, ...vals]) => (
+                  <tr key={label}>
+                    <th scope="row" className="px-5 py-3 font-medium text-gray-700 dark:text-gray-300">{label}</th>
+                    {vals.map((v, i) => (
+                      <td key={i} className={`px-5 py-3 text-gray-700 dark:text-gray-300 ${PRICES[i].featured ? 'bg-amber-50/60 dark:bg-amber/5' : ''}`}>
+                        {v === true ? <Check size={18} className="text-teal dark:text-teal-400" aria-label={T.compare.yes} />
+                          : v === false ? <Minus size={18} className="text-gray-300 dark:text-gray-600" aria-label={T.compare.no} />
+                          : v}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
 
         {/* Después del primer año: sin mensualidades obligatorias */}
