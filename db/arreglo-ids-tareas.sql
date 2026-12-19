@@ -1,0 +1,30 @@
+-- Corrige los ids de las tareas de lanzamiento: el panel solo acepta ids tipo UUID.
+-- Se puede ejecutar más de una vez.
+UPDATE tareas SET id = 'b0ad02a2-a63c-5e25-bb0b-392e99bc6453' WHERE id = 'lanz-01';
+UPDATE tareas SET id = '47aa0024-fe2f-5909-a588-1baba9a3e412' WHERE id = 'lanz-02';
+UPDATE tareas SET id = 'fdf70260-c7f6-564d-a4b5-10dd54e9fad7' WHERE id = 'lanz-03';
+UPDATE tareas SET id = 'f425653e-43f3-5bae-a183-397d2e08ecf9' WHERE id = 'lanz-04';
+UPDATE tareas SET id = '99714880-ebc0-5f98-9333-ed1cc945972a' WHERE id = 'lanz-05';
+UPDATE tareas SET id = 'c4e875d8-4b8a-5121-8478-d6d257310902' WHERE id = 'lanz-06';
+UPDATE tareas SET id = 'c0dd8c69-bc3b-5023-8c18-180e571a8417' WHERE id = 'lanz-07';
+UPDATE tareas SET id = '2d161ce1-6913-5725-9439-1355225422cf' WHERE id = 'lanz-08';
+UPDATE tareas SET id = '4b732c5e-322f-56b0-bfd4-0a44bff61aaa' WHERE id = 'lanz-09';
+UPDATE tareas SET id = '17a7a359-789c-5be5-971b-05934690ec18' WHERE id = 'lanz-10';
+UPDATE tareas SET id = '6c6df1dd-02fe-5f83-a0a3-fd1c6d5d2d86' WHERE id = 'lanz-11';
+UPDATE tareas SET id = 'ffa6308f-cbce-541b-8a07-99375ea524b8' WHERE id = 'lanz-12';
+UPDATE tareas SET id = 'e28e14d0-5830-5496-a3fa-c674809afa10' WHERE id = 'lanz-13';
+UPDATE tareas SET id = 'ed5bb741-3875-502c-98be-c4232bb80ca3' WHERE id = 'lanz-14';
+UPDATE tareas SET id = '08e6c2c5-f088-5211-b3f4-9a987ab2fa06' WHERE id = 'lanz-15';
+UPDATE tareas SET id = '795e2630-0cba-59ab-8f49-647a2ec4823b' WHERE id = 'lanz-16';
+UPDATE tareas SET id = '3c62c515-709b-51b6-a490-6ca2b92b60b6' WHERE id = 'lanz-17';
+UPDATE tareas SET id = '4b3ad793-ffd8-562e-a364-55e7503b1b97' WHERE id = 'lanz-18';
+UPDATE tareas SET id = '9b27b214-e5f8-5a2c-a291-ac937bd5e6bd' WHERE id = 'lanz-19';
+UPDATE tareas SET id = '63436feb-98a4-5bb1-9363-b0085b92a912' WHERE id = 'lanz-20';
+UPDATE tareas SET id = 'eada555a-f32e-584c-8bc7-8ba45af148a7' WHERE id = 'lanz-21';
+UPDATE tareas SET id = '6331adb2-b0a7-5880-ac0f-9f217e3f83e5' WHERE id = 'lanz-22';
+UPDATE tareas SET id = 'e8642902-16fd-5f48-9f28-859888f6645b' WHERE id = 'lanz-23';
+UPDATE tareas SET id = 'c33c6ad2-ff1c-5785-9b57-a571cab55953' WHERE id = 'lanz-24';
+UPDATE tareas SET id = '61299da1-7127-5eb0-900b-6494bf184fc9' WHERE id = 'lanz-25';
+UPDATE tareas SET id = '751b5dab-b3ad-59ff-be48-53ed960a7753' WHERE id = 'lanz-26';
+UPDATE tareas SET id = '72548a7c-7932-5a8c-9b49-adc175aba879' WHERE id = 'lanz-27';
+UPDATE tareas SET id = '7136b60f-b87b-5bf3-8be4-6471833fb2d7' WHERE id = 'lanz-28';

@@ -13,7 +13,7 @@ const PRICES = [
   { launch: 149990, regular: 249990, featured: true },
   { quote: true },
 ]
-const AFTER_YEAR = [39990, 9990, null]
+const AFTER_YEAR = [39990, 9990, 19990]
 
 const Pricing = () => {
   const { t, lang } = useLang()
